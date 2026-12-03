@@ -6,7 +6,7 @@
 
 ## Visual Reference
 
-![Blue Editorial Infographic](references/reference.svg)
+![蓝色编辑式信息图参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/blue-editorial-infographic/references/reference.svg)
 
 ## Contents
 
