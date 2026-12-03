@@ -1,142 +1,91 @@
 ---
 name: knowledge-base-infographic-guide
-description: 将文章、教程、课程笔记和操作手册制作成类似知识库页面的彩色信息图 HTML。采用左侧树形目录、右侧教程画布、彩色章节条、编号步骤、图文混排、Prompt 面板、流程图、对比表和检查清单，兼顾信息密度与阅读舒适度。默认输出自包含、响应式单文件 HTML。
+description: Turn articles, tutorials, course notes, and operating guides into knowledge-base-style infographic HTML. Use a left folder-and-document tree, a right tutorial canvas, coloured chapter banners, numbered steps, mixed text and visuals, prompt panels, flow diagrams, comparison tables, and checklists. Preserve high information density with clear hierarchy and balanced pastel colours. Output self-contained responsive HTML.
+metadata:
+  display_name_zh: "知识库式彩色信息图教程"
+  description_zh: "将文章、教程、课程笔记和操作手册制作成类似专业知识库的彩色信息图网页。采用左侧树形目录、右侧教程画布、彩色章节横幅、编号步骤、图文混排、Prompt 面板、流程图、对比表和检查清单。保留高信息密度与清晰层级，使用柔和但有辨识度的配色，默认输出自包含响应式 HTML。"
 ---
 
-# 知识库式彩色信息图教程
+# Knowledge Base Infographic Guide
 
-**中文名称：** 知识库式彩色信息图教程  
-**英文名称：** Knowledge Base Infographic Guide
+## Chinese Display Name
+**知识库式彩色信息图教程**
 
-将普通文章、课程笔记、技术教程和操作手册重新组织为类似 PDF 参考作品的知识库式可视化教程。
+## Chinese Description
+将文章、教程、课程笔记和操作手册制作成类似专业知识库的彩色信息图网页。采用左侧树形目录、右侧教程画布、彩色章节横幅、编号步骤、图文混排、Prompt 面板、流程图、对比表和检查清单。保留高信息密度与清晰层级，使用柔和但有辨识度的配色，默认输出自包含响应式 HTML。
 
-核心不是简单套用彩色卡片，而是复刻以下内容组织方式：
+## Visual Reference
 
-- 左侧树形目录，呈现文件夹、章节和文档层级
-- 右侧连续教程画布，像一页完整的知识库文档
-- 大章节标题条与彩色编号步骤
-- 流程图、Prompt 指令、截图、表格、提示框和检查清单混合排版
-- 信息密度较高，但标题、正文和模块层级清楚
+![Knowledge Base Infographic Guide visual reference](references/reference.svg)
 
-## 何时使用
+Treat this image as the primary composition reference. Reproduce the knowledge-base hierarchy and tutorial canvas, not merely its colours or individual cards.
 
-适用于：
-- AI 工具教程、软件使用指南和课程笔记
-- 从入门到进阶的系列教学文章
-- 操作手册、实践指南和工作流教程
-- 需要左侧目录、右侧内容的长篇知识文档
-- 希望做成可在浏览器或飞书 HTML 块中阅读的网页内容
+## When to Use
 
-不适用于：
-- 普通短消息、邮件和纯代码答复
-- 纯商业演示文稿
-- 需要极简杂志风或深色技术风的内容
-- 用户明确要求传统 PDF、Word 或纯 Markdown 的任务
+Use for AI tool tutorials, software walkthroughs, course notes, structured learning materials, operating guides, practical playbooks, workflow documentation, and long-form knowledge pages that benefit from a left navigation tree and right reading canvas.
 
-## 视觉定位
+Do not use for short messages, ordinary email, slide decks, or content where a magazine or dark technical style is explicitly preferred.
 
-**知识库式教程 × 彩色信息图 × 图文操作手册**
+## Design Identity
 
-页面应像一个经过设计的在线知识库：
-- 外层有清晰的蓝色边框和文档顶栏
-- 左侧目录树明确呈现知识层级
-- 右侧正文像教程画布一样连续展开
-- 章节和步骤使用柔和但有辨识度的颜色
-- 重要操作以图、流程、Prompt、表格和提示框表达
+Knowledge-base navigation × tutorial canvas × colourful infographic × practical handbook.
 
-## 核心设计原则
+The page should feel like a designed online knowledge base:
+- a visible blue document frame and top bar;
+- a left folder/document tree;
+- a continuous tutorial canvas on the right;
+- large chapter banners and numbered lesson strips;
+- mixed diagrams, screenshots, prompts, tables, callouts, and checklists.
 
-1. **复刻知识组织方式**：左侧不是普通导航按钮，而是文件夹与文档组成的树形目录。
-2. **教程画布优先**：右侧内容按大章节和小步骤组织，不要做成互不相连的仪表盘卡片。
-3. **彩色但不刺眼**：保留蓝、橙、绿、紫、粉等颜色的区分能力，同时降低大面积背景的饱和度。
-4. **编号必须居中**：圆形编号使用固定宽高、Flex 双向居中、line-height:1，避免数字视觉偏移。
-5. **高密度但有秩序**：允许一屏展示多个内容模块，但必须通过章节条、步骤号和留白建立层级。
-6. **图文混排**：截图、图解、Prompt、流程、表格和文字根据内容组合，不要只堆卡片。
-7. **忠于来源**：基于用户原文制作时，保留事实、步骤、术语、命令、数据、顺序和风险提示；新增示例要明确标注。
-8. **单文件优先**：默认交付一个自包含 HTML，CSS 内嵌，SVG 图示内嵌，不依赖外部 CDN。
-9. **跨设备可读**：桌面端保留树形目录，手机端将目录压缩为紧凑导航，内容区改为单列。
+Do not turn the entire page into disconnected dashboard cards.
 
-## 推荐页面结构
+## Core Principles
 
-按来源内容选择，不要求每篇都包含所有模块：
+1. Knowledge hierarchy first: the left navigation is a folder/document tree, not generic tabs.
+2. Tutorial canvas over dashboard: the right side reads as a continuous guided document.
+3. Colourful, not harsh: retain recognisable blue, orange, green, purple, pink, and cyan accents with soft large surfaces.
+4. Centre all number badges with fixed dimensions, Flex alignment, and line-height: 1.
+5. Keep high information density orderly through chapter banners, numbered steps, and whitespace.
+6. Mix text and visuals according to the content.
+7. Preserve source facts, steps, terms, commands, data, order, and caveats. Label derived examples.
+8. Prefer self-contained HTML with inline CSS and embedded SVG.
+9. Keep the tree on desktop; compress it into compact mobile navigation.
 
-1. 文档顶栏与知识库名称
-2. 左侧目录树
-3. 右侧文章标题与导读
-4. 核心结论 / 学习路线
-5. 大章节横幅
-6. 编号步骤与操作说明
-7. Prompt / 命令面板
-8. 图示、截图或流程图
-9. 对比表格
-10. 注意事项与提示框
-11. 检查清单
-12. 参考资料与结尾说明
+## Workflow
 
-## 内容处理流程
+1. Read the complete source and extract titles, sections, steps, data, images, prompts, tables, and limitations.
+2. Map every left-navigation item to a real section anchor.
+3. Group material into a small number of major chapters while preserving meaningful subsections.
+4. Choose suitable step strips, pastel cards, diagrams, prompt panels, tables, or checklists.
+5. Build real HTML text and embed SVG where appropriate.
+6. Apply the balanced palette: retain accent strength while keeping large surfaces soft.
+7. Verify centred number badges, complete anchors, readable density, and mobile overflow.
+8. Deliver self-contained HTML and label derived examples.
 
-1. 阅读完整来源，提取标题、章节、步骤、数据、图片、提示词、表格和限制。
-2. 先建立左侧目录树与右侧章节映射，保证每个导航项都有对应锚点。
-3. 将内容划分为 3–6 个大章节；每个大章节下安排若干小节。
-4. 判断哪些内容适合做成步骤条、彩色卡片、流程图、Prompt 面板、表格或检查清单。
-5. 生成 HTML，正文使用真实 HTML 文本，图解尽量使用内嵌 SVG。
-6. 应用平衡配色规范，保留视觉辨识度，避免整体变灰或颜色过淡。
-7. 检查数字徽标是否居中、目录锚点是否完整、手机布局是否溢出。
-8. 交付 HTML，并说明原文保留情况和新增示例。
+## Visual System
 
-## 设计规范
+See references/design-system.md.
+- Primary blue identifies the frame, navigation, and document.
+- Chapter accents may use blue, orange, green, purple, pink, and cyan.
+- Large surfaces use soft pastel fills; small accents remain recognisable.
+- Body text uses dark readable colours.
+- Tables use pale-blue headers and subtle alternating rows.
+- Number badges are centred horizontally and vertically.
+- Avoid washed-out colours and large high-saturation panels.
 
-详细参数见 `references/design-system.md`。
+## HTML Rules
 
-重点要求：
-- 主色使用清晰蓝色，作为外框、导航和主视觉识别色。
-- 章节步骤使用蓝、橙、绿、紫、粉、青等语义色。
-- 大面积浅色底使用低饱和柔和色，不使用荧光色。
-- 不能把所有颜色都降到很淡，编号和小面积强调色必须清晰有力。
-- 正文采用深色文字，保证对比度。
-- 圆形数字必须严格水平、垂直居中。
-- 表格使用浅蓝表头与轻微交替行底色，避免纯白行造成刺眼闪烁。
+Use semantic HTML, unique stable section IDs, real anchor links, inline CSS, embedded SVG, and responsive breakpoints. Navigation must work without JavaScript. Wide tables scroll inside their own containers. Cards, checklists, and flows collapse on mobile. Keep text selectable and searchable.
 
-## HTML 实现要求
+## Quality Gate
 
-- 使用语义化 HTML：header、main、aside、nav、section、figure、table、footer。
-- 每个章节有唯一稳定的 `id`。
-- 左侧树形目录使用真实锚点。
-- 当前章节可以通过轻量 JS 高亮，但无 JS 时仍可导航。
-- 不使用外部 CDN、远程字体或外部脚本库。
-- SVG 图解内嵌，避免缺失的本地图片路径。
-- 表格在窄屏下允许容器内横向滚动。
-- 手机端卡片、流程图和清单改为单列。
-- 正文必须可选择、可搜索，不要将整页文字烘焙到图片中。
-
-## 质量验收
-
-### 内容
-- [ ] 原文重要章节、步骤、术语和数据保留。
-- [ ] 没有静默增加来源不支持的结论。
-- [ ] 新增 Prompt 示例或补充说明有明确标注。
-- [ ] 左侧目录标题与右侧章节标题一致。
-
-### 视觉
-- [ ] 左侧呈现清楚的文件夹/文档树。
-- [ ] 右侧像连续教程画布，而非普通卡片仪表盘。
-- [ ] 大章节横幅与小节编号层级明确。
-- [ ] 彩色区分清楚，但大面积底色不刺眼。
-- [ ] 编号徽标的数字水平、垂直居中。
-- [ ] 正文、表格和提示框易读。
-- [ ] 页面没有大面积发灰、发白或荧光感。
-
-### 技术
-- [ ] 单文件 HTML 可独立打开。
-- [ ] 所有目录锚点有效。
-- [ ] 没有缺失的本地图片资源。
-- [ ] 手机端无非预期横向溢出。
-- [ ] 无 JavaScript 时仍能阅读正文和使用锚点。
-
-## 文件命名
-
-建议：
-- `topic-knowledge-base-infographic-guide.html`
-- `topic-knowledge-base-infographic-guide-readable.html`
-
-Skill 目录固定为 `knowledge-base-infographic-guide`。
+- [ ] Source chapters, facts, steps, terms, and data are preserved.
+- [ ] No unsupported claims are added.
+- [ ] Derived examples are labelled.
+- [ ] Navigation labels match section headings.
+- [ ] Left side clearly reads as a folder/document tree.
+- [ ] Right side reads as a continuous tutorial canvas.
+- [ ] Chapter banners and numbered lessons have clear hierarchy.
+- [ ] Accent colours remain recognisable without harsh large surfaces.
+- [ ] Number badges are precisely centred.
+- [ ] HTML is self-contained, anchor-complete, and mobile-readable.
