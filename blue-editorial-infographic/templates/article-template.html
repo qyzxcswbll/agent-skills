@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ARTICLE_TITLE}}｜Blue Editorial Infographic</title>
+<style>
+
+    :root {
+      --ink: #17202a;
+      --muted: #5f6973;
+      --paper: #f7f8f5;
+      --surface: #ffffff;
+      --line: #d9ddd8;
+      --accent: #e1493f;
+      --accent-soft: #fbe9e7;
+      --blue: #2667b2;
+      --blue-soft: #e7f0fa;
+      --green: #1f7a5a;
+      --green-soft: #e4f3ed;
+      --yellow: #b57b11;
+      --yellow-soft: #fff3d7;
+      --purple: #7857a6;
+      --purple-soft: #eee8f6;
+    }
+    body.theme-ocean { --accent: #176c91; --accent-soft: #e0f1f7; }
+    body.theme-forest { --accent: #26735a; --accent-soft: #e2f1eb; }
+    body.theme-plum { --accent: #7857a6; --accent-soft: #eee8f6; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #e4e7e3;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.68;
+      letter-spacing: 0;
+    }
+    a { color: inherit; }
+    .document { width: min(100%, 980px); margin: 0 auto; background: var(--paper); }
+    .cover {
+      min-height: 430px;
+      position: relative;
+      overflow: hidden;
+      padding: 70px 64px 54px;
+      color: #fff;
+      background: var(--ink);
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: -155px;
+      top: -180px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      right: -65px;
+      bottom: -75px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cover-content { position: relative; z-index: 1; max-width: 720px; }
+    .eyebrow { margin: 0 0 14px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .cover .eyebrow { color: #ffb6ae; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 44px 0 16px; max-width: 720px; font-size: 46px; line-height: 1.16; letter-spacing: 0; }
+    h2 { margin-bottom: 12px; font-size: 27px; line-height: 1.28; letter-spacing: 0; }
+    h3 { margin-bottom: 7px; font-size: 16px; line-height: 1.4; letter-spacing: 0; }
+    p { margin-bottom: 11px; font-size: 14px; }
+    .cover-subtitle { color: #cbd2d8; font-size: 18px; max-width: 650px; }
+    .cover-source { position: absolute; left: 64px; bottom: 52px; z-index: 1; max-width: 650px; color: #aeb7bf; font-size: 11px; }
+    .section { padding: 54px 64px 48px; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .section-index { color: var(--muted); font-size: 11px; white-space: nowrap; padding-top: 9px; }
+    .section-summary { max-width: 760px; color: var(--muted); font-size: 16px; }
+    .component { margin-top: 22px; }
+    .component-heading { margin-bottom: 10px; }
+    .summary-grid, .cards { display: grid; gap: 12px; }
+    .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card { padding: 15px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 6px; }
+    .card.tone-blue { border-top-color: var(--blue); }
+    .card.tone-green { border-top-color: var(--green); }
+    .card.tone-yellow { border-top-color: var(--yellow); }
+    .card.tone-purple { border-top-color: var(--purple); }
+    .card.tone-neutral { border-top-color: #7b858e; }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 12.5px; }
+    .tag { display: inline-block; margin-top: 9px; padding: 2px 8px; border-radius: 99px; color: #754d08; background: var(--yellow-soft); font-size: 10px; font-weight: 700; }
+    .summary-card { min-height: 132px; }
+    .summary-number { display: flex; width: 28px; height: 28px; align-items: center; justify-content: center; margin-bottom: 10px; border-radius: 50%; color: #fff; background: var(--accent); font-size: 12px; font-weight: 700; }
+    .flow { display: flex; align-items: stretch; gap: 6px; }
+    .flow-step { flex: 1; min-width: 0; padding: 14px 11px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+    .flow-step p { margin: 0; color: var(--muted); font-size: 11.5px; }
+    .flow-arrow { display: flex; align-items: center; color: var(--accent); font-size: 20px; font-weight: 700; }
+    .quote { padding: 19px 21px; color: #fff; background: var(--ink); border-radius: 6px; font-size: 18px; line-height: 1.6; }
+    .quote-attribution { margin-top: 8px; color: #b9c1c8; font-size: 11px; }
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+    .check-item { display: flex; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+    .check-box { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; border: 2px solid var(--green); border-radius: 3px; }
+    .key-points { padding: 0; margin: 0; list-style: none; }
+    .key-points li { position: relative; padding: 7px 0 7px 20px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .key-points li::before { content: ""; position: absolute; left: 1px; top: 16px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 12px; }
+    th { color: #fff; background: var(--ink); text-align: left; font-weight: 600; }
+    th, td { padding: 10px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tbody tr:nth-child(even) td { background: #f0f2ef; }
+    .callout { padding: 15px 17px; border-left: 5px solid var(--blue); border-radius: 0 6px 6px 0; background: var(--blue-soft); }
+    .callout.warning { border-color: var(--yellow); background: var(--yellow-soft); }
+    .callout.success { border-color: var(--green); background: var(--green-soft); }
+    .callout.danger { border-color: var(--accent); background: var(--accent-soft); }
+    .callout p { margin: 0; font-size: 12.5px; }
+    figure { margin: 0; }
+    .content-image { display: block; width: 100%; max-height: 560px; object-fit: contain; background: #eef0ed; border-radius: 6px; }
+    figcaption { margin-top: 7px; color: var(--muted); font-size: 11px; }
+    .source-note { color: var(--muted); font-size: 12px; }
+    .document-footer { padding: 24px 64px 32px; color: var(--muted); background: #eef0ed; font-size: 10px; }
+    @media (max-width: 760px) {
+      .cover { min-height: 410px; padding: 38px 22px 72px; }
+      h1 { margin-top: 36px; font-size: 34px; }
+      .cover-source { left: 22px; right: 22px; bottom: 28px; }
+      .section { padding: 36px 22px 34px; }
+      .summary-grid, .cards.cols-2, .cards.cols-3, .cards.cols-4, .checklist { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .flow-arrow { justify-content: center; transform: rotate(90deg); min-height: 22px; }
+      .document-footer { padding: 22px; }
+    }
+    @page { size: A4; margin: 14mm; }
+    @media print {
+      body { background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .document { width: 100%; }
+      .cover { min-height: 0; break-after: auto; }
+      .section { break-before: auto; border-bottom: 1px solid var(--line); padding: 8mm 0; }
+      .card, .flow-step, .callout, table, figure, .quote { break-inside: avoid; }
+      .document-footer { background: #fff; padding: 10mm 0 0; }
+    }
+  
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">V</span><span>VISUAL NOTES<span class="brand-sub">EDITORIAL INFOGRAPHIC</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span>{{CATEGORY_LABEL}} · {{DOCUMENT_TYPE}}</div>
+  </header>
+  <div class="layout" id="top">
+    <aside class="sidebar">
+      <div class="sidebar-label">IN THIS GUIDE</div>
+      <div class="sidebar-title">内容导航</div>
+      <nav class="side-nav">
+        {{TOC_LINKS}}
+      </nav>
+      <div class="sidebar-note"><span class="note-icon">✦</span><div><b>阅读提示</b><p>先看核心结论，再按章节深入。</p></div></div>
+    </aside>
+    <main class="document">
+      <header class="cover" id="cover">
+        <div class="cover-content">
+          <p class="eyebrow">{{SERIES_LABEL}}</p>
+          <h1>{{ARTICLE_TITLE}}</h1>
+          <p class="cover-subtitle">{{ARTICLE_SUBTITLE}}</p>
+          <div class="cover-pills">{{TOPIC_TAGS}}</div>
+          <p class="cover-source">{{SOURCE_NOTE}}</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">{{INLINE_SVG_COVER_ART}}</div>
+      </header>
+
+      <section class="section summary-section" id="summary">
+        <div class="section-head">
+          <div><p class="eyebrow">EXECUTIVE SUMMARY</p><h2>先看核心结论</h2></div>
+          <div class="section-index">01</div>
+        </div>
+        <div class="summary-grid">{{SUMMARY_CARDS}}</div>
+      </section>
+
+      {{ARTICLE_SECTIONS}}
+
+      <footer class="document-footer">
+        <span class="footer-mark">V</span>
+        <div><b>{{ARTICLE_TITLE}}</b><p>{{FOOTER_NOTE}}</p></div>
+        <span class="footer-tag">END OF GUIDE</span>
+      </footer>
+    </main>
+  </div>
+  <a class="backtop" href="#top" aria-label="返回顶部">↑</a>
+</div>
+</body>
+</html>
