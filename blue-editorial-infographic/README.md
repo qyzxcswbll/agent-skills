@@ -1,20 +1,17 @@
 # Blue Editorial Infographic
 
-Reusable style skill for producing readable, web-first Chinese editorial infographic documents.
+**中文名称：蓝色编辑式信息图**
+
+**中文描述：** 将文章、教程、技术文档和 AI 资讯制作成清爽易读的网页式信息图。采用深蓝科技封面、清晰章节导航、较大字号、高对比正文、彩色信息卡片、流程图和对比表格，默认输出适合电脑与手机阅读的自包含 HTML。
+
+## Visual Reference
+
+![Blue Editorial Infographic](references/reference.svg)
 
 ## Contents
 
-- `SKILL.md` — the skill instructions and workflow.
-- `references/design-system.md` — approved palette, typography, layout, and component standards.
-- `templates/article-template.html` — a self-contained starter HTML page.
-- `examples/from-prompts-to-camera-control.html` — the approved visual reference output.
-
-## Style name
-
-**Blue Editorial Infographic（蓝色编辑式信息图）**
-
-## Use
-
-Copy the `blue-editorial-infographic` folder into the skills directory used by your agent/runtime. The skill should be invoked when producing long-form visual articles, tutorials, explainers, and knowledge guides.
-
-The reference HTML is included as a style example. For new content, preserve the style system but replace the example's article content with the user's source material.
+- SKILL.md — English skill instructions with Chinese display metadata.
+- references/reference.svg — visual reference image.
+- references/design-system.md — palette, typography, layout, and component standards.
+- templates/ — reusable HTML template.
+- examples/ — approved example output.
