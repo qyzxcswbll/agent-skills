@@ -6,12 +6,12 @@
 
 ## Visual Reference
 
-![深色技术可视化图解参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/dark-technical-visual-explainer/references/reference.svg)
+![深色技术可视化图解参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/dark-technical-visual-explainer/references/reference.webp)
 
 ## Contents
 
 - SKILL.md — English skill instructions with Chinese display metadata.
-- references/reference.svg — visual reference image.
+- references/reference.webp — visual reference image.
 - references/design-system.md — palette, typography, layout, and component standards.
 - templates/ — reusable HTML template.
 - examples/ — approved soft dark example.

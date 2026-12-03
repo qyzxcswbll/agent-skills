@@ -16,7 +16,7 @@ metadata:
 
 ## Visual Reference
 
-![知识库式彩色信息图教程参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/knowledge-base-infographic-guide/references/reference.svg)
+![知识库式彩色信息图教程参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/knowledge-base-infographic-guide/references/reference.webp)
 
 Treat this image as the primary composition reference. Reproduce the knowledge-base hierarchy and tutorial canvas, not merely its colours or individual cards.
 

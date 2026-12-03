@@ -16,7 +16,7 @@ metadata:
 
 ## Visual Reference
 
-![深色技术可视化图解参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/dark-technical-visual-explainer/references/reference.svg)
+![深色技术可视化图解参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/dark-technical-visual-explainer/references/reference.webp)
 
 Treat this image as the approved visual direction. Preserve the calm dark palette, restrained cyan accents, and readable panel hierarchy.
 

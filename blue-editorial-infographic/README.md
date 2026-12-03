@@ -6,12 +6,12 @@
 
 ## Visual Reference
 
-![蓝色编辑式信息图参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/blue-editorial-infographic/references/reference.svg)
+![蓝色编辑式信息图参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/blue-editorial-infographic/references/reference.webp)
 
 ## Contents
 
 - SKILL.md — English skill instructions with Chinese display metadata.
-- references/reference.svg — visual reference image.
+- references/reference.webp — visual reference image.
 - references/design-system.md — palette, typography, layout, and component standards.
 - templates/ — reusable HTML template.
 - examples/ — approved example output.

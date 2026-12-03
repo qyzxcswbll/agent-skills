@@ -16,7 +16,7 @@ metadata:
 
 ## Visual Reference
 
-![蓝色编辑式信息图参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/blue-editorial-infographic/references/reference.svg)
+![蓝色编辑式信息图参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/blue-editorial-infographic/references/reference.webp)
 
 Treat this image as the approved visual direction. Match its hierarchy, colour balance, reading rhythm, and component language; do not copy the sample article content.
 

@@ -11,7 +11,7 @@ Reusable AI Agent Skills for visual content, infographic articles, and technical
 
 [打开 Skill](blue-editorial-infographic/SKILL.md)
 
-![蓝色编辑式信息图参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/blue-editorial-infographic/references/reference.svg)
+![蓝色编辑式信息图参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/blue-editorial-infographic/references/reference.webp)
 
 ### 2. 深色技术可视化图解
 **Dark Technical Visual Explainer**
@@ -20,7 +20,7 @@ Reusable AI Agent Skills for visual content, infographic articles, and technical
 
 [打开 Skill](dark-technical-visual-explainer/SKILL.md)
 
-![深色技术可视化图解参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/dark-technical-visual-explainer/references/reference.svg)
+![深色技术可视化图解参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/dark-technical-visual-explainer/references/reference.webp)
 
 ### 3. 知识库式彩色信息图教程
 **Knowledge Base Infographic Guide**
@@ -29,4 +29,4 @@ Reusable AI Agent Skills for visual content, infographic articles, and technical
 
 [打开 Skill](knowledge-base-infographic-guide/SKILL.md)
 
-![知识库式彩色信息图教程参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/knowledge-base-infographic-guide/references/reference.svg)
+![知识库式彩色信息图教程参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/knowledge-base-infographic-guide/references/reference.webp)
