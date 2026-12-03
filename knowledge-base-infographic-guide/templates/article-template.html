@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ARTICLE_TITLE}}｜知识库式彩色信息图教程</title>
+<style>
+
+:root{--blue:#1767d8;--blue-deep:#0f4fb6;--ink:#14233d;--text:#25364f;--muted:#66758d;--paper:#fff;--canvas:#eef3fa;--line:#d9e4f2;--pale-blue:#e8f3ff;--pale-yellow:#fff3c9;--pale-orange:#fff0df;--pale-pink:#ffe9ef;--pale-purple:#f0eaff;--pale-green:#e5f7ee;--pale-cyan:#e2f7fa;--orange:#ef941e;--green:#16a276;--purple:#8256d8;--pink:#e75d79;--cyan:#16a9bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.68}a{color:inherit;text-decoration:none}
+.kb-shell{width:min(1460px,calc(100% - 28px));margin:14px auto 36px;background:#fff;border:4px solid var(--blue);border-radius:22px;overflow:hidden;box-shadow:0 8px 28px rgba(23,103,216,.13)}
+.kb-topbar{height:48px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-bottom:1px solid #dce7f5;color:#4f6078;font-size:12px}.kb-brand{display:flex;align-items:center;gap:8px;font-weight:800;color:#1a2e4d}.kb-logo{width:24px;height:24px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}.kb-crumb{color:#91a0b5}.kb-crumb strong{color:#344a69;font-weight:700}.kb-top-right{margin-left:auto;display:flex;align-items:center;gap:7px;color:#7c8ba0;font-size:11px}.kb-dot{width:7px;height:7px;border-radius:50%;background:#20ad7b}
+.kb-layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.kb-sidebar{background:#f4f8fe;border-right:1px solid #dbe6f4;padding:19px 13px 26px;min-width:0}.sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:0 9px 14px;border-bottom:1px solid #dce7f4}.sidebar-title{font-size:16px;font-weight:900;color:#152a4b}.sidebar-caption{font-size:9px;letter-spacing:.12em;color:#8a9bb2;font-weight:800}.tree-root{margin-top:15px}.tree-root-label{display:flex;align-items:center;gap:8px;padding:8px 9px;color:#324966;font-size:12px;font-weight:800}.root-icon{width:18px;height:18px;border-radius:5px;background:#dbeaff;color:#1767d8;display:grid;place-items:center;font-size:11px}
+.tree-folder{margin:5px 0 8px}.tree-folder-title{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:7px;color:#334d6d;font-size:11px}.tree-chevron{font-size:10px;color:#8193ab}.folder-icon{color:#1a78d5;font-size:13px}.tree-folder-title b{font-size:11px;font-weight:800}.tree-children{margin-left:22px;padding-left:9px;border-left:1px solid #d8e4f2;display:flex;flex-direction:column;gap:3px}.tree-file{display:flex;align-items:flex-start;gap:7px;padding:7px 8px;border-radius:6px;color:#64748a;font-size:10.5px;line-height:1.45;transition:.15s}.tree-file:hover{background:#e9f2ff;color:#1767d8}.tree-file.active{background:#dcecff;color:#1457bd;font-weight:800;box-shadow:inset 3px 0 #1767d8}.file-icon{flex:0 0 13px;color:#8295ad;font-size:11px}.tree-file.active .file-icon{color:#1767d8}.sidebar-tip{margin:18px 5px 0;padding:11px 10px;border:1px solid #d9e8fa;background:#edf5ff;border-radius:8px;color:#647b98;font-size:10px;line-height:1.6}.sidebar-tip b{display:block;color:#315c91;margin-bottom:3px}
+.kb-main{min-width:0;background:#fff;padding:22px 25px 40px}.article-hero{position:relative;overflow:hidden;padding:25px 28px 21px;border:1px solid #dce8f8;border-radius:13px;background:linear-gradient(110deg,#f2f8ff 0%,#e8f3ff 62%,#f5f9ff 100%)}.article-hero:after{content:"";position:absolute;right:-36px;top:-78px;width:220px;height:220px;border:22px solid rgba(23,103,216,.06);border-radius:50%}.hero-eyebrow{font-size:10px;font-weight:900;letter-spacing:.15em;color:#2872d5}.hero-title{position:relative;z-index:1;margin:9px 0 7px;font-size:clamp(30px,3.6vw,45px);line-height:1.16;letter-spacing:-.035em;font-weight:950;color:#111d33}.hero-title .blue-word{color:#1767d8}.hero-subtitle{max-width:800px;margin:0;color:#526782;font-size:14px;line-height:1.7}.hero-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.hero-tags span{padding:4px 9px;border-radius:99px;background:#fff;border:1px solid #d9e8fb;color:#47709e;font-size:9px;font-weight:800}
+.intro-summary{margin-top:15px;padding:15px 17px;border-radius:11px;background:#eaf7f1;border:1px solid #cdebdc}.intro-summary .summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.intro-summary .card{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;background:rgba(255,255,255,.7);border:1px solid #d9eee3;border-radius:7px}.intro-summary .summary-number{flex:0 0 23px;width:23px;height:23px;margin:0;background:#16a276;color:#fff;border-radius:50%;font-size:10px}.intro-summary .card p{font-size:11.5px;color:#3c5c50;margin:0;line-height:1.55}.intro-summary .component{margin-top:12px}.intro-summary .component-heading{font-size:11px;color:#39735d;margin-bottom:5px}.intro-summary .key-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}.intro-summary .key-points li{padding:4px 0 4px 14px;border:0;font-size:10.5px;color:#527264}.intro-summary .key-points li:before{top:11px;width:5px;height:5px;background:#16a276}
+.chapter-block{margin-top:20px}.chapter-banner{display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:9px;background:#e8f3ff;border:1px solid #d2e5fb}.chapter-chip{flex:0 0 auto;padding:4px 9px;border-radius:6px;background:#ffe26b;color:#18243a;font-size:13px;font-weight:950}.chapter-banner h2{margin:0;color:#111d33;font-size:21px;font-weight:950;letter-spacing:-.025em;line-height:1.3}.chapter-side-note{margin-left:auto;color:#7d9fc9;font-size:8px;letter-spacing:.12em;font-weight:900;white-space:nowrap}
+.lesson-section{margin-top:12px;padding:0 0 13px;border-bottom:1px solid #e6edf6;scroll-margin-top:16px}.lesson-heading{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:var(--pale-blue);margin-bottom:10px}.lesson-heading h3{margin:0;color:#14233d;font-size:16px;line-height:1.35;font-weight:900}.lesson-kicker{font-size:8px;letter-spacing:.13em;color:#6481a5;font-weight:900;margin-bottom:2px;text-transform:uppercase}.lesson-no{flex:0 0 29px;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#1767d8;color:#fff;font-size:11px;font-weight:900}.lesson-heading.tone-orange{background:var(--pale-orange)}.lesson-heading.tone-orange .lesson-no{background:var(--orange)}.lesson-heading.tone-green{background:var(--pale-green)}.lesson-heading.tone-green .lesson-no{background:var(--green)}.lesson-heading.tone-purple{background:var(--pale-purple)}.lesson-heading.tone-purple .lesson-no{background:var(--purple)}.lesson-heading.tone-pink{background:var(--pale-pink)}.lesson-heading.tone-pink .lesson-no{background:var(--pink)}.lesson-heading.tone-cyan{background:var(--pale-cyan)}.lesson-heading.tone-cyan .lesson-no{background:var(--cyan)}
+.lesson-section .section-summary{margin:0 0 10px;padding:0 3px;color:#52657e;font-size:12.5px;line-height:1.7;max-width:920px}.component{margin-top:12px}.component-heading{font-size:11.5px;font-weight:900;color:#24456e;margin:0 0 7px}.cards{display:grid;gap:8px}.cards.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{min-width:0;padding:11px 12px;border:1px solid #e1eaf5;border-radius:8px;background:#fff;border-top:3px solid #2b77d2}.card.tone-blue{background:#edf6ff;border-color:#d7e9fb;border-top-color:#2675d4}.card.tone-green{background:#eaf8f1;border-color:#d4eddf;border-top-color:#1a9b72}.card.tone-yellow{background:#fff7e5;border-color:#f4e5bd;border-top-color:#e7a12b}.card.tone-purple{background:#f4efff;border-color:#e5dafb;border-top-color:#8b61d2}.card.tone-red{background:#fff0f1;border-color:#f5d9dc;border-top-color:#df6074}.card.tone-neutral{background:#f3f6fa;border-color:#e0e7ef;border-top-color:#8c9bb0}.card h3{font-size:12.5px;font-weight:900;color:#183354;margin:0 0 5px}.card p{font-size:11px;color:#4e627c;line-height:1.62;margin:0}.tag{display:inline-block;margin-top:7px;padding:3px 7px;border-radius:99px;background:#fff1c9;color:#95600a;font-size:9px;font-weight:900}
+.flow{display:flex;align-items:stretch;gap:5px}.flow-step{flex:1;min-width:0;padding:10px 9px;background:#f1f7ff;border:1px solid #d8e7f8;border-radius:8px}.flow-step h3{font-size:11.5px;color:#194d87;margin:0 0 4px;font-weight:900}.flow-step p{font-size:10px;color:#5b6f88;line-height:1.55;margin:0}.flow-arrow{display:flex;align-items:center;color:#2677d3;font-size:17px;font-weight:900}
+.quote{padding:14px 16px;background:#173d70;color:#fff;border-radius:9px;font-size:14px;line-height:1.6}.quote-attribution{margin-top:5px;color:#c8dbf1;font-size:10px}.callout{padding:10px 13px;border-radius:8px;background:#eaf4ff;border-left:4px solid #2675d4}.callout.warning{background:#fff6df;border-color:#e7a12b}.callout.success{background:#e8f7ef;border-color:#1a9b72}.callout.danger{background:#fff0f1;border-color:#df6074}.callout h3{font-size:11.5px;color:#1c426c;margin:0 0 4px;font-weight:900}.callout p{font-size:10.8px;color:#4c627c;line-height:1.6;margin:0}
+.table-wrap{overflow-x:auto;border:1px solid #dbe6f2;border-radius:8px}table{width:100%;border-collapse:collapse;background:#fff;font-size:10.8px}th{background:#dceeff;color:#174c8e;text-align:left;font-weight:900}th,td{padding:8px 9px;border-bottom:1px solid #e2eaf3;vertical-align:top;line-height:1.55}tbody tr:nth-child(even) td{background:#f3f8fe}tbody tr:last-child td{border-bottom:0}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:8px 11px;border-radius:8px;background:#eff8f3;border:1px solid #d8eee1}.check-item{display:flex;gap:7px;padding:7px 0;border-bottom:1px solid #dcece3;font-size:10.8px;line-height:1.55;color:#405f50}.check-box{width:14px;height:14px;flex:0 0 14px;margin-top:2px;border:2px solid #1b9b72;border-radius:3px;background:#fff}
+.key-points{padding:0;margin:0;list-style:none}.key-points li{position:relative;padding:5px 0 5px 16px;border-bottom:1px solid #e8eef5;font-size:11px;color:#50647d}.key-points li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:#2878d4}
+.visual-map{padding:10px;border:1px solid #d9e7f6;border-radius:9px;background:#f3f8ff}.visual-map svg{display:block;width:100%;height:auto}.content-image{display:block;width:100%;max-height:480px;object-fit:contain;border-radius:7px}figcaption{margin-top:5px;font-size:9.5px;color:#72849c}
+.prompt-label{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;background:#fff0a8;color:#74500b;font-size:9px;font-weight:900}.prompt-panel{margin-top:7px;padding:11px 13px;border:1px solid #d6e5f6;border-radius:8px;background:#edf5ff}.prompt-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#29435f;font:11px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.document-footer{margin-top:18px;padding:14px 16px;background:#eff5fc;border-radius:8px;color:#74859b;font-size:9px}.backtop{position:fixed;right:20px;bottom:18px;width:38px;height:38px;display:grid;place-items:center;background:#1767d8;color:white;border-radius:9px;font-size:19px;box-shadow:0 4px 12px #1767d833}
+@media(max-width:980px){.kb-layout{grid-template-columns:220px minmax(0,1fr)}.kb-main{padding:17px}.kb-sidebar{padding:15px 9px}.chapter-side-note{display:none}.cards.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.kb-shell{width:100%;margin:0;border-width:0;border-radius:0}.kb-topbar{height:43px;padding:0 12px}.kb-layout{display:block}.kb-sidebar{padding:10px 12px;border-right:0;border-bottom:1px solid #dbe6f4}.sidebar-top{padding-bottom:8px}.tree-root{margin-top:8px}.tree-root-label{padding:4px 6px}.tree-folder{margin:2px 0}.tree-folder-title{padding:4px 6px}.tree-children{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-left:14px;gap:1px 4px}.tree-file{padding:5px 6px;font-size:9.5px}.sidebar-tip{display:none}.kb-main{padding:12px}.article-hero{padding:19px 16px 16px}.hero-title{font-size:30px}.hero-subtitle{font-size:12px}.intro-summary{padding:11px}.intro-summary .summary-grid{grid-template-columns:1fr}.intro-summary .key-points{grid-template-columns:1fr}.chapter-block{margin-top:14px}.chapter-banner{padding:8px 9px;gap:7px}.chapter-banner h2{font-size:16px}.chapter-chip{font-size:11px}.lesson-section{margin-top:9px}.lesson-heading{padding:7px 9px}.lesson-heading h3{font-size:14px}.lesson-section .section-summary{font-size:12px}.cards.cols-2,.cards.cols-3,.cards.cols-4,.checklist{grid-template-columns:1fr}.flow{flex-direction:column;gap:4px}.flow-arrow{justify-content:center;transform:rotate(90deg);min-height:16px}table{font-size:10px}th,td{padding:7px}}
+@media print{body{background:#fff}.kb-shell{width:100%;margin:0;border:2px solid var(--blue);box-shadow:none}.kb-sidebar{display:none}.kb-layout{display:block}.kb-main{padding:12px}.backtop{display:none}.chapter-block{break-before:page}.lesson-section,.card,.callout,.table-wrap{break-inside:avoid}}
+
+
+
+/* Readability and layout refinement after visual review */
+.kb-shell{width:min(1280px,calc(100% - 32px))}
+.kb-layout{grid-template-columns:245px minmax(0,1fr)}
+.kb-main{padding:25px 30px 46px}
+.kb-sidebar{padding:20px 13px 28px}
+.tree-file{font-size:11.5px;line-height:1.5;padding:7px 8px}
+.tree-folder-title b{font-size:12px}
+.hero-title{font-size:clamp(34px,3.8vw,48px)}
+.hero-subtitle{font-size:15px;line-height:1.78}
+.intro-summary .card p{font-size:12.5px;line-height:1.65}
+.intro-summary .key-points li{font-size:11.5px}
+.chapter-banner h2{font-size:22px}
+.lesson-heading h3{font-size:17px}
+.lesson-kicker{font-size:9px}
+.lesson-section .section-summary{font-size:14px;line-height:1.78}
+.component-heading{font-size:13px}
+.card{padding:13px 14px}
+.card h3{font-size:14px}
+.card p{font-size:12.5px;line-height:1.72}
+.flow-step{padding:12px 11px}
+.flow-step h3{font-size:12.5px}
+.flow-step p{font-size:11.5px;line-height:1.65}
+.callout{padding:12px 15px}
+.callout h3{font-size:12.5px}
+.callout p{font-size:12px;line-height:1.7}
+table{font-size:12px}
+th,td{padding:9px 10px;line-height:1.65}
+.check-item{font-size:12px;line-height:1.65}
+.key-points li{font-size:12px;line-height:1.7}
+.visual-map{padding:14px 15px}
+.visual-map-title{font-size:13px;font-weight:900;color:#244d7b;margin:0 0 8px}
+.prompt-panel pre{font-size:12px;line-height:1.8}
+@media(max-width:980px){
+ .kb-layout{grid-template-columns:220px minmax(0,1fr)}
+ .kb-main{padding:18px}
+}
+@media(max-width:720px){
+ .kb-shell{width:100%}
+ .kb-main{padding:13px}
+ .hero-title{font-size:32px}
+ .lesson-section .section-summary{font-size:13px}
+ .card p{font-size:12.5px}
+ .flow-step p{font-size:12px}
+ table{font-size:11px}
+ th,td{padding:8px}
+}
+
+
+
+/* Balanced refinement: preserve the original visual strength, soften only large surfaces */
+:root{
+  /* Keep the original blue identity and colourful chapter accents. */
+  --blue:#1767d8;
+  --blue-deep:#0f4fb6;
+  --ink:#14233d;
+  --text:#34465e;
+  --muted:#66758d;
+
+  /* Slightly calmer canvas and pale surfaces, not washed-out. */
+  --canvas:#f0f3f7;
+  --pale-blue:#edf4fb;
+  --pale-yellow:#fff5d9;
+  --pale-orange:#fff2e5;
+  --pale-pink:#fceef1;
+  --pale-purple:#f3effb;
+  --pale-green:#edf6f0;
+  --pale-cyan:#eaf5f7;
+}
+
+/* Preserve the strong blue frame, but reduce its surrounding glow. */
+body{background:#f0f3f7;color:#26364b}
+.kb-shell{
+  border-color:#1767d8;
+  box-shadow:0 5px 20px rgba(23,103,216,.09);
+}
+
+/* Keep the knowledge-base sidebar, soften its background only. */
+.kb-sidebar{background:#f5f8fc;border-right-color:#dfe7f0}
+.tree-file.active{
+  background:#e5effb;
+  color:#185db7;
+  box-shadow:inset 3px 0 #2878d4;
+}
+.tree-file:hover{background:#edf3fa;color:#1e65bd}
+
+/* Keep the blue hero strong; reduce the pale background contrast. */
+.article-hero{
+  background:linear-gradient(110deg,#f3f8fd 0%,#eaf3fc 62%,#f6f9fc 100%);
+  border-color:#dce8f5;
+}
+.hero-title{color:#14233d}
+.hero-title .blue-word{color:#1767d8}
+.hero-subtitle{color:#536981}
+.hero-tags span{background:#fff;border-color:#dce7f2;color:#4e6f93}
+
+/* Summary panel: calm mint, while keeping the green number badges clear. */
+.intro-summary{
+  background:#edf6f0;
+  border-color:#d6e8dc;
+}
+.intro-summary .card{
+  background:rgba(255,255,255,.82);
+  border-color:#dfeae2;
+}
+.intro-summary .card p{color:#405b4d}
+.intro-summary .component-heading{color:#3d7158}
+.intro-summary .key-points li{color:#526c5d}
+.intro-summary .key-points li:before{background:#278b68}
+
+/* Number badges: fixed-size flex boxes with exact horizontal/vertical centering. */
+.intro-summary .summary-number,
+.lesson-heading .lesson-no{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 28px !important;
+  width:28px !important;
+  min-width:28px !important;
+  height:28px !important;
+  min-height:28px !important;
+  margin:0 !important;
+  padding:0 !important;
+  line-height:1 !important;
+  text-align:center !important;
+  text-indent:0 !important;
+  font-family:Arial,"Microsoft YaHei",sans-serif !important;
+  font-size:11px !important;
+  font-weight:800 !important;
+  font-variant-numeric:tabular-nums;
+  border-radius:50% !important;
+  box-sizing:border-box !important;
+  transform:none !important;
+}
+
+/* Restore a confident accent on number circles; do not fade them. */
+.intro-summary .summary-number{
+  background:#278b68 !important;
+  color:#fff !important;
+}
+.lesson-heading.tone-blue .lesson-no{background:#2878d4 !important;color:#fff !important}
+.lesson-heading.tone-orange .lesson-no{background:#e28d22 !important;color:#fff !important}
+.lesson-heading.tone-green .lesson-no{background:#219a70 !important;color:#fff !important}
+.lesson-heading.tone-purple .lesson-no{background:#8055cc !important;color:#fff !important}
+.lesson-heading.tone-pink .lesson-no{background:#dc6078 !important;color:#fff !important}
+.lesson-heading.tone-cyan .lesson-no{background:#159eb2 !important;color:#fff !important}
+
+/* Keep colourful section bands, but make their fill less fluorescent. */
+.lesson-heading.tone-blue{background:#eaf2fb}
+.lesson-heading.tone-orange{background:#fbf0e3}
+.lesson-heading.tone-green{background:#eaf4ed}
+.lesson-heading.tone-purple{background:#f0ecf8}
+.lesson-heading.tone-pink{background:#f8ecef}
+.lesson-heading.tone-cyan{background:#e9f3f5}
+.lesson-heading h3{color:#172a45}
+
+/* Preserve card category accents; only soften the card fill and text contrast slightly. */
+.card.tone-blue{background:#f0f5fb;border-color:#dce7f2;border-top-color:#2675d4}
+.card.tone-green{background:#edf5ef;border-color:#dce9df;border-top-color:#1a9b72}
+.card.tone-yellow{background:#fbf5e8;border-color:#eee4cf;border-top-color:#e7a12b}
+.card.tone-purple{background:#f2eff8;border-color:#e5def0;border-top-color:#8b61d2}
+.card.tone-red{background:#faeff0;border-color:#eedfe1;border-top-color:#df6074}
+.card.tone-neutral{background:#f2f5f8;border-color:#e1e7ed;border-top-color:#8c9bb0}
+.card h3{color:#1b3555}
+.card p{color:#4d6078}
+
+/* Keep semantic callouts recognisable, with softer background fills. */
+.callout{background:#edf4fb}
+.callout.warning{background:#fbf5e6}
+.callout.success{background:#edf5ef}
+.callout.danger{background:#faeff0}
+.callout p{color:#4c6078}
+
+/* Tables: lower the white flash, retain a clearly visible blue header. */
+.table-wrap{border-color:#dce6f0}
+th{background:#e3edf7;color:#214d7c}
+td{color:#4a5d74;border-bottom-color:#e4ebf2}
+tbody tr:nth-child(even) td{background:#f3f7fb}
+
+/* Mobile badge geometry stays identical and centered. */
+@media(max-width:720px){
+  .intro-summary .summary-number,
+  .lesson-heading .lesson-no{
+    flex-basis:28px !important;
+    width:28px !important;
+    min-width:28px !important;
+    height:28px !important;
+    min-height:28px !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="kb-shell">
+  <header class="kb-topbar">
+    <div class="kb-brand"><span class="kb-logo">V</span><span>{{KNOWLEDGE_BASE_NAME}}</span></div>
+    <span class="kb-crumb">{{CATEGORY}}　›　<strong>{{ARTICLE_TITLE}}</strong></span>
+    <div class="kb-top-right"><span class="kb-dot"></span>{{DOCUMENT_TYPE}}</div>
+  </header>
+  <div class="kb-layout">
+    <aside class="kb-sidebar">
+      <div class="sidebar-top"><div class="sidebar-title">目录</div><div class="sidebar-caption">DOCUMENT TREE</div></div>
+      <div class="tree-root">
+        <div class="tree-root-label"><span class="root-icon">⌂</span><span>{{ROOT_FOLDER}}</span></div>
+        {{TREE_NAVIGATION}}
+      </div>
+    </aside>
+    <main class="kb-main">
+      <header class="article-hero" id="article-top">
+        <div class="hero-eyebrow">{{SERIES_LABEL}}</div>
+        <h1 class="hero-title">{{ARTICLE_TITLE}}</h1>
+        <p class="hero-subtitle">{{ARTICLE_SUBTITLE}}</p>
+        <div class="hero-tags">{{TOPIC_TAGS}}</div>
+      </header>
+      {{INTRO_SUMMARY}}
+      {{CHAPTERS_AND_LESSONS}}
+      <footer class="document-footer">{{SOURCE_AND_FOOTER_NOTE}}</footer>
+    </main>
+  </div>
+</div>
+<a class="backtop" href="#article-top" aria-label="返回顶部">↑</a>
+<script>
+(function(){
+ const links=[...document.querySelectorAll('.tree-file')];
+ const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+ }),{rootMargin:'-18% 0px -68% 0px',threshold:0});
+ targets.forEach(t=>io.observe(t));
+})();
+</script>
+</body>
+</html>
