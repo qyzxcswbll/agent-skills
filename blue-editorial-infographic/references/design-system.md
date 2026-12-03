@@ -1,5 +1,10 @@
 # Blue Editorial Infographic — Design System
 
+**Chinese name:** 蓝色编辑式信息图  
+**Chinese description:** 将文章、教程、技术文档和 AI 资讯制作成清爽易读的网页式信息图。采用深蓝科技封面、清晰章节导航、较大字号、高对比正文、彩色信息卡片、流程图和对比表格，默认输出适合电脑与手机阅读的自包含 HTML。
+
+![Visual reference](reference.svg)
+
 ## Identity
 - English: **Blue Editorial Infographic**
 - Chinese: **蓝色编辑式信息图**
