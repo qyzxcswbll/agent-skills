@@ -6,7 +6,7 @@
 
 ## Visual Reference
 
-![Knowledge Base Infographic Guide](references/reference.svg)
+![知识库式彩色信息图教程参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/knowledge-base-infographic-guide/references/reference.svg)
 
 ## Contents
 
