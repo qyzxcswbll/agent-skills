@@ -1,26 +1,17 @@
-# 深色技术可视化图解
+# Dark Technical Visual Explainer
 
-**Dark Technical Visual Explainer**
+**中文名称：深色技术可视化图解**
 
-将技术教程、系统架构、AI 工作流和复杂机制，制作成专业、易读、柔和不刺眼的深色网页图解。
+**中文描述：** 将技术教程、系统架构、AI 工作流、技术原理和复杂机制制作成专业易读的深色网页图解。采用柔和深灰蓝背景、低饱和青蓝强调色、清晰章节导航、结构化信息卡片、流程图和表格，避免刺眼荧光色与强发光效果，默认输出适合长时间阅读的自包含响应式 HTML。
 
-## 文件结构
+## Visual Reference
 
-- SKILL.md：Skill 触发条件、制作流程和质量验收规范
-- references/design-system.md：配色、字号、间距和组件规范
-- templates/article-template.html：可复用单文件 HTML 模板
-- examples/from-prompts-to-camera-control-soft.html：已确认的 D 柔和版案例
+![Dark Technical Visual Explainer](references/reference.svg)
 
-## 设计特征
+## Contents
 
-- 深灰蓝背景，不使用纯黑
-- 低饱和青蓝作为主强调色
-- 鼠尾草绿、柔和琥珀和低饱和紫作为辅助色
-- 表格使用柔和深色行底，避免亮白色块
-- 章节导航、卡片、流程图、架构图和检查清单
-- 桌面和手机响应式布局
-- 默认单文件 HTML，不依赖外部 CDN
-
-## 适用内容
-
-系统架构、技术教程、AI 工作流、Agent 机制、部署手册、开发指南和复杂概念拆解。
+- SKILL.md — English skill instructions with Chinese display metadata.
+- references/reference.svg — visual reference image.
+- references/design-system.md — palette, typography, layout, and component standards.
+- templates/ — reusable HTML template.
+- examples/ — approved soft dark example.
