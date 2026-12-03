@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="video-to-visual-document" name="generator"/>
+<title>从提示词到镜头控制｜VISUAL SYSTEMS</title>
+<style>
+    :root {
+      --ink: #17202a;
+      --muted: #5f6973;
+      --paper: #f7f8f5;
+      --surface: #ffffff;
+      --line: #d9ddd8;
+      --accent: #e1493f;
+      --accent-soft: #fbe9e7;
+      --blue: #2667b2;
+      --blue-soft: #e7f0fa;
+      --green: #1f7a5a;
+      --green-soft: #e4f3ed;
+      --yellow: #b57b11;
+      --yellow-soft: #fff3d7;
+      --purple: #7857a6;
+      --purple-soft: #eee8f6;
+    }
+    body.theme-ocean { --accent: #176c91; --accent-soft: #e0f1f7; }
+    body.theme-forest { --accent: #26735a; --accent-soft: #e2f1eb; }
+    body.theme-plum { --accent: #7857a6; --accent-soft: #eee8f6; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #e4e7e3;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.68;
+      letter-spacing: 0;
+    }
+    a { color: inherit; }
+    .document { width: min(100%, 980px); margin: 0 auto; background: var(--paper); }
+    .cover {
+      min-height: 430px;
+      position: relative;
+      overflow: hidden;
+      padding: 70px 64px 54px;
+      color: #fff;
+      background: var(--ink);
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: -155px;
+      top: -180px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      right: -65px;
+      bottom: -75px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cover-content { position: relative; z-index: 1; max-width: 720px; }
+    .eyebrow { margin: 0 0 14px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .cover .eyebrow { color: #ffb6ae; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 44px 0 16px; max-width: 720px; font-size: 46px; line-height: 1.16; letter-spacing: 0; }
+    h2 { margin-bottom: 12px; font-size: 27px; line-height: 1.28; letter-spacing: 0; }
+    h3 { margin-bottom: 7px; font-size: 16px; line-height: 1.4; letter-spacing: 0; }
+    p { margin-bottom: 11px; font-size: 14px; }
+    .cover-subtitle { color: #cbd2d8; font-size: 18px; max-width: 650px; }
+    .cover-source { position: absolute; left: 64px; bottom: 52px; z-index: 1; max-width: 650px; color: #aeb7bf; font-size: 11px; }
+    .section { padding: 54px 64px 48px; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .section-index { color: var(--muted); font-size: 11px; white-space: nowrap; padding-top: 9px; }
+    .section-summary { max-width: 760px; color: var(--muted); font-size: 16px; }
+    .component { margin-top: 22px; }
+    .component-heading { margin-bottom: 10px; }
+    .summary-grid, .cards { display: grid; gap: 12px; }
+    .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card { padding: 15px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 6px; }
+    .card.tone-blue { border-top-color: var(--blue); }
+    .card.tone-green { border-top-color: var(--green); }
+    .card.tone-yellow { border-top-color: var(--yellow); }
+    .card.tone-purple { border-top-color: var(--purple); }
+    .card.tone-neutral { border-top-color: #7b858e; }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 12.5px; }
+    .tag { display: inline-block; margin-top: 9px; padding: 2px 8px; border-radius: 99px; color: #754d08; background: var(--yellow-soft); font-size: 10px; font-weight: 700; }
+    .summary-card { min-height: 132px; }
+    .summary-number { display: flex; width: 28px; height: 28px; align-items: center; justify-content: center; margin-bottom: 10px; border-radius: 50%; color: #fff; background: var(--accent); font-size: 12px; font-weight: 700; }
+    .flow { display: flex; align-items: stretch; gap: 6px; }
+    .flow-step { flex: 1; min-width: 0; padding: 14px 11px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+    .flow-step p { margin: 0; color: var(--muted); font-size: 11.5px; }
+    .flow-arrow { display: flex; align-items: center; color: var(--accent); font-size: 20px; font-weight: 700; }
+    .quote { padding: 19px 21px; color: #fff; background: var(--ink); border-radius: 6px; font-size: 18px; line-height: 1.6; }
+    .quote-attribution { margin-top: 8px; color: #b9c1c8; font-size: 11px; }
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+    .check-item { display: flex; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+    .check-box { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; border: 2px solid var(--green); border-radius: 3px; }
+    .key-points { padding: 0; margin: 0; list-style: none; }
+    .key-points li { position: relative; padding: 7px 0 7px 20px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .key-points li::before { content: ""; position: absolute; left: 1px; top: 16px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 12px; }
+    th { color: #fff; background: var(--ink); text-align: left; font-weight: 600; }
+    th, td { padding: 10px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tbody tr:nth-child(even) td { background: #f0f2ef; }
+    .callout { padding: 15px 17px; border-left: 5px solid var(--blue); border-radius: 0 6px 6px 0; background: var(--blue-soft); }
+    .callout.warning { border-color: var(--yellow); background: var(--yellow-soft); }
+    .callout.success { border-color: var(--green); background: var(--green-soft); }
+    .callout.danger { border-color: var(--accent); background: var(--accent-soft); }
+    .callout p { margin: 0; font-size: 12.5px; }
+    figure { margin: 0; }
+    .content-image { display: block; width: 100%; max-height: 560px; object-fit: contain; background: #eef0ed; border-radius: 6px; }
+    figcaption { margin-top: 7px; color: var(--muted); font-size: 11px; }
+    .source-note { color: var(--muted); font-size: 12px; }
+    .document-footer { padding: 24px 64px 32px; color: var(--muted); background: #eef0ed; font-size: 10px; }
+    @media (max-width: 760px) {
+      .cover { min-height: 410px; padding: 38px 22px 72px; }
+      h1 { margin-top: 36px; font-size: 34px; }
+      .cover-source { left: 22px; right: 22px; bottom: 28px; }
+      .section { padding: 36px 22px 34px; }
+      .summary-grid, .cards.cols-2, .cards.cols-3, .cards.cols-4, .checklist { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .flow-arrow { justify-content: center; transform: rotate(90deg); min-height: 22px; }
+      .document-footer { padding: 22px; }
+    }
+    @page { size: A4; margin: 14mm; }
+    @media print {
+      body { background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .document { width: 100%; }
+      .cover { min-height: 0; break-after: auto; }
+      .section { break-before: auto; border-bottom: 1px solid var(--line); padding: 8mm 0; }
+      .card, .flow-step, .callout, table, figure, .quote { break-inside: avoid; }
+      .document-footer { background: #fff; padding: 10mm 0 0; }
+    }
+  </style>
+</head>
+<body class="theme-ocean"><style id="soft-dark-tech-refinement">
+/* Softer dark-tech refinement: reduce glare, calm blues, softer tables */
+:root{
+  --bg:#101923;
+  --panel:#162230;
+  --panel2:#1a2838;
+  --ink:#e4ebf4;
+  --muted:#a9b6c8;
+  --line:#314456;
+  --cyan:#78bfd0;
+  --cyan-soft:#6eaec0;
+  --lime:#b7d59d;
+  --amber:#d7b27b;
+  --purple:#b4a3d1;
+}
+body{
+  background:#101923;
+  color:var(--ink);
+}
+.topbar{
+  background:#121d29;
+  border-bottom:1px solid #2d4051;
+}
+.brand-mark{
+  background:#6eaec0;
+  color:#0e1a24;
+}
+.top-meta{
+  color:#90a1b5;
+}
+.layout{
+  gap:18px;
+}
+.sidebar{
+  background:#151f2c;
+  border:1px solid #2f4254;
+  box-shadow:none;
+}
+.sidebar-label{
+  color:#7db7c6;
+}
+.side-nav a{
+  color:#a9b6c8;
+}
+.side-nav a span{
+  color:#7db7c6;
+}
+.side-nav a:hover,
+.side-nav a.active{
+  background:#1b2938;
+  border-color:#345062;
+  color:#eef4fb;
+}
+.cover{
+  background:linear-gradient(135deg,#152131,#183149 55%,#1d3d53);
+  border:1px solid #33516a;
+  box-shadow:none;
+}
+.cover:before{
+  background-image:
+    linear-gradient(rgba(120,191,208,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,191,208,.05) 1px,transparent 1px);
+}
+.cover:after{
+  border:1px solid rgba(120,191,208,.28);
+  box-shadow:0 0 0 14px rgba(120,191,208,.05),0 0 0 30px rgba(120,191,208,.03);
+  opacity:.75;
+}
+.cover .eyebrow{
+  color:#8ec7d5;
+}
+.cover-subtitle{
+  color:#c8d3e0;
+}
+.cover-source{
+  color:#91a3b6;
+}
+.section{
+  background:#162230 !important;
+  border:1px solid #314456 !important;
+  box-shadow:none !important;
+}
+.section:before{
+  background:linear-gradient(#7db7c6,#b7d59d);
+}
+.section-head .eyebrow{
+  color:#86bdcb;
+}
+.section-head h2{
+  color:#ecf2f8;
+}
+.section-index{
+  color:#dce9f4;
+  background:#223346;
+}
+.section-summary{
+  color:#b8c4d4;
+}
+.card{
+  background:#1b2938;
+  border:1px solid #32475a;
+  box-shadow:none;
+}
+.card:after{
+  background:#7db7c6;
+  opacity:.65;
+}
+.card h3{
+  color:#eef3f8;
+}
+.card p{
+  color:#b6c3d3;
+}
+.card.tone-blue{border-top-color:#7db7c6}
+.card.tone-green{border-top-color:#a8ca90}
+.card.tone-yellow{border-top-color:#d7b27b}
+.card.tone-purple{border-top-color:#b4a3d1}
+.card.tone-red{border-top-color:#d49a9a}
+.card.tone-neutral{border-top-color:#8799ad}
+.summary-number{
+  background:#7db7c6;
+  color:#10202c;
+}
+.flow-step{
+  background:#1b2938;
+  border:1px solid #355066;
+}
+.flow-step h3{
+  color:#8fc8d5;
+}
+.flow-step p{
+  color:#b6c3d3;
+}
+.flow-arrow{
+  color:#7db7c6;
+}
+.callout{
+  background:#1a2939;
+  border:1px solid #355268;
+  border-left:4px solid #7db7c6;
+}
+.callout.warning{
+  background:#2b241d;
+  border-color:#5f5140;
+  border-left-color:#d7b27b;
+}
+.callout.success{
+  background:#1f2b25;
+  border-color:#475d51;
+  border-left-color:#a8ca90;
+}
+.callout.info{
+  background:#1a2939;
+  border-color:#355268;
+  border-left-color:#7db7c6;
+}
+.callout h3{
+  color:#eef3f8;
+}
+.callout p{
+  color:#bcc8d7;
+}
+.checklist{
+  background:#1a2939;
+  border:1px solid #32475a;
+}
+.check-item{
+  border-bottom:1px solid #314456;
+  color:#c1ccd9;
+}
+.check-box{
+  border:1px solid #a8ca90;
+  background:#243229;
+}
+.key-points li{
+  color:#c1ccd9;
+  border-bottom:1px solid #2b4052;
+}
+.key-points a{
+  color:#91c3cf;
+}
+
+/* Soften the specific tables that currently feel glaring */
+.table-wrap{
+  border:1px solid #314456;
+  border-radius:10px;
+  overflow:hidden;
+  background:#182433;
+  box-shadow:none;
+}
+table{
+  font-size:12.5px;
+  background:#182433;
+}
+th{
+  background:#22384d;
+  color:#e9f1f8;
+  font-weight:700;
+}
+td{
+  color:#c5d0dd;
+  border-bottom:1px solid #314456;
+}
+tbody tr:nth-child(odd) td{
+  background:#1a2736;
+}
+tbody tr:nth-child(even) td{
+  background:#152231;
+}
+.visual-map{
+  background:#182737;
+  border:1px solid #34556c;
+}
+.visual-map svg{
+  color:#c2d4e7;
+}
+.document-footer{
+  background:#131f2b;
+  border:1px solid #314456;
+  color:#c7d2de;
+}
+.document-footer span{
+  color:#93a7bb;
+}
+.backtop{
+  background:#6eaec0;
+  color:#10202c;
+  box-shadow:none;
+}
+@media(max-width:760px){
+  .sidebar{
+    margin-bottom:12px;
+  }
+  .cover{
+    padding:34px 23px;
+  }
+  .section{
+    padding:23px 18px !important;
+  }
+}
+</style><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0}a{color:inherit}h1,h2,h3,p{margin-top:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.04em}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-weight:900}.brand small{display:block;font-size:8px;letter-spacing:.18em;font-weight:700;margin-top:2px}.top-meta{font-size:11px}
+.layout{max-width:1360px;margin:auto;padding:28px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:start}.sidebar{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}.sidebar-label{font-size:9px;letter-spacing:.2em;font-weight:900}.sidebar-title{font-size:19px;font-weight:900;margin:5px 0 12px}.side-nav{display:flex;flex-direction:column;gap:4px}.side-nav a{display:flex;gap:9px;align-items:center;text-decoration:none;padding:8px 9px}.side-nav a span{font-size:9px;font-weight:900}.side-nav a b{font-size:11px;font-weight:650}.sidebar-note{margin-top:16px;font-size:10px;line-height:1.7;padding:12px}
+.document{min-width:0}.cover{position:relative;overflow:hidden}.cover-content{position:relative;z-index:2;max-width:760px}.eyebrow{font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.cover h1{font-size:clamp(38px,5vw,64px);line-height:1.12;letter-spacing:-.04em;margin:26px 0 16px;font-weight:900}.cover-subtitle{font-size:16px;line-height:1.8;max-width:700px}.cover-source{margin-top:22px;font-size:10px}.section{scroll-margin-top:24px;position:relative}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.section-head h2{font-size:clamp(22px,2.4vw,31px);line-height:1.3;margin:4px 0 0}.section-index{font-size:10px;font-weight:900;white-space:nowrap}.section-summary{font-size:15px;line-height:1.85;max-width:780px}.component{margin-top:22px}.component-heading{font-size:14px;font-weight:850;margin-bottom:11px}.cards{display:grid;gap:12px}.cards.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:17px;min-width:0}.card h3{font-size:14px;margin-bottom:7px}.card p{font-size:13px;line-height:1.8;margin:0}.tag{display:inline-block;margin-top:10px;font-size:9px;font-weight:800;padding:4px 8px}.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.summary-card{position:relative;padding:18px 18px 18px 56px;min-height:105px}.summary-number{position:absolute;left:16px;top:16px;font-size:12px;font-weight:900}.flow{display:flex;align-items:stretch;gap:7px}.flow-step{flex:1;min-width:0;padding:15px 12px}.flow-step h3{font-size:12px;margin-bottom:7px}.flow-step p{font-size:11.5px;line-height:1.75;margin:0}.flow-arrow{display:flex;align-items:center;font-size:20px;font-weight:900}.callout{padding:16px 18px;margin-top:18px}.callout h3{font-size:13px;margin-bottom:6px}.callout p{font-size:13px;line-height:1.8;margin:0}.checklist{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:12px 16px}.check-item{display:flex;gap:9px;padding:10px 0;font-size:12.5px;line-height:1.75}.check-box{width:15px;height:15px;flex:0 0 15px;margin-top:3px}.key-points{padding-left:20px}.key-points li{padding:6px 0;font-size:13px;line-height:1.75}.key-points a{text-decoration:none}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:11px 12px;text-align:left;vertical-align:top;line-height:1.7}.visual-map{padding:16px;margin:20px 0}.visual-map svg{display:block;width:100%;height:auto}.content-image{display:block;width:100%;height:auto}.document-footer{margin-top:18px;padding:22px;font-size:10px}.backtop{position:fixed;right:22px;bottom:20px;width:40px;height:40px;display:grid;place-items:center;text-decoration:none}
+@media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr);gap:18px;padding:18px}.cards.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.topbar{padding:12px 16px}.top-meta{display:none}.layout{display:block;padding:12px}.sidebar{position:relative;top:auto;max-height:none;margin-bottom:12px}.side-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cover h1{font-size:38px}.cover-subtitle{font-size:14px}.section{padding:24px 18px!important;margin-top:12px!important}.cards.cols-2,.cards.cols-3,.cards.cols-4,.summary-grid,.checklist{grid-template-columns:1fr}.flow{flex-direction:column}.flow-arrow{justify-content:center;transform:rotate(90deg);min-height:18px}.document-footer{padding:16px}}
+
+:root{--bg:#0b1424;--panel:#111f34;--panel2:#162842;--ink:#e7eef9;--muted:#a7b7cd;--line:#29405f;--cyan:#52d6e8;--lime:#b7ed72;--amber:#ffbd69;--purple:#b59aff}
+body{background:#0b1424;color:#e7eef9;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78}
+.topbar{background:#0d192b;border-bottom:1px solid #263c59;color:#e7eef9}.brand{color:#e7eef9;font-size:12px}.brand-mark{background:#52d6e8;color:#071521;border-radius:8px}.brand small{color:#7fa4bd}.top-meta{color:#8fa8c3;font-family:ui-monospace,monospace;font-size:10px}
+.layout{max-width:1440px;grid-template-columns:245px minmax(0,1fr);gap:20px;padding:22px}.sidebar{background:#0f1c30;border:1px solid #29405f;border-radius:14px;padding:17px}.sidebar-label{font-family:ui-monospace,monospace;color:#52d6e8}.sidebar-title{color:#f0f6ff}.side-nav a{border:1px solid transparent;border-radius:8px;color:#a7b7cd}.side-nav a span{font-family:ui-monospace,monospace;color:#52d6e8}.side-nav a b{font-size:10.5px}.side-nav a:hover,.side-nav a.active{background:#142944;border-color:#2d5575;color:#fff}.sidebar-note{border:1px solid #29405f;background:#142944;color:#a7bdd4;border-radius:8px}
+.cover{min-height:410px;padding:50px 46px;background:linear-gradient(135deg,#10213a,#102c4c 55%,#153e58);border:1px solid #2c5572;border-radius:16px;color:#e7eef9}
+.cover:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#52d6e80b 1px,transparent 1px),linear-gradient(90deg,#52d6e80b 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,black,transparent)}
+.cover:after{content:"";position:absolute;right:8%;top:18%;width:240px;height:240px;border:1px solid #52d6e860;border-radius:50%;box-shadow:0 0 0 18px #52d6e810,0 0 0 40px #52d6e808}
+.cover .eyebrow{font-family:ui-monospace,monospace;color:#52d6e8}.cover h1{font-size:clamp(42px,5vw,66px);max-width:660px;letter-spacing:-.05em}.cover-subtitle{color:#bfd0e4;font-size:16px}.cover-source{font-family:ui-monospace,monospace;color:#7996b2;font-size:9px}
+.section{margin-top:16px!important;padding:29px 30px 32px!important;background:#101d31!important;border:1px solid #29405f!important;border-radius:14px!important;box-shadow:0 12px 32px #00000025!important}
+.section:before{left:0;top:0;bottom:0;width:4px;background:linear-gradient(#52d6e8,#b7ed72);border-radius:14px 0 0 14px}
+.section-head .eyebrow{font-family:ui-monospace,monospace;color:#52d6e8}.section-head h2{color:#f1f6ff;font-size:clamp(22px,2.5vw,30px)}.section-index{font-family:ui-monospace,monospace;color:#b7ed72;background:#1a314b;padding:6px 9px;border-radius:7px}
+.section-summary{color:#b3c3d8;font-size:15px}
+.card{background:#14253d;border:1px solid #2b4565;border-top:3px solid #52d6e8;border-radius:10px;color:#e7eef9;box-shadow:none}.card:after{background:#52d6e8}.card h3{color:#eaf5ff}.card p{color:#b5c7dd;font-size:13px;line-height:1.8}.card.tone-blue{border-top-color:#52d6e8}.card.tone-green{border-top-color:#b7ed72}.card.tone-yellow{border-top-color:#ffbd69}.card.tone-purple{border-top-color:#b59aff}.card.tone-red{border-top-color:#ff7979}.card.tone-neutral{border-top-color:#8397b2}
+.summary-card{background:#14253d;padding-left:56px}.summary-number{color:#071521;background:#52d6e8;border-radius:7px;width:27px;height:27px;display:grid;place-items:center}
+.flow-step{background:#14253d;border:1px solid #2b4a68;border-radius:10px}.flow-step h3{color:#52d6e8}.flow-step p{color:#b3c3d8}.flow-arrow{color:#52d6e8}
+.callout{background:#142c42;border:1px solid #2e6372;border-left:4px solid #52d6e8;border-radius:8px}.callout.warning{background:#352b22;border-color:#745532;border-left-color:#ffbd69}.callout.success{background:#1d342d;border-color:#3d6953;border-left-color:#b7ed72}.callout.info{background:#142c42;border-color:#2e6372;border-left-color:#52d6e8}.callout h3{color:#f3f7ff}.callout p{color:#c3d1e2}
+.checklist{background:#14253d;border:1px solid #2b4565;border-radius:10px}.check-item{border-bottom:1px solid #2b4565;color:#c1d0e1}.check-box{border:1px solid #b7ed72;background:#1c3a32;border-radius:4px}
+.key-points li{color:#c1d0e1;border-bottom:1px solid #263c59}.key-points a{color:#52d6e8}
+table{font-size:12px}th{background:#1d3854;color:#dffaff}td{color:#c5d3e3;border-bottom:1px solid #2b4565}tbody tr:nth-child(even) td{background:#14253d}
+.visual-map{background:#14253d;border:1px solid #2b5570;border-radius:10px}.visual-map svg{color:#b8d2ea}
+.document-footer{background:#0e1a2c;border:1px solid #29405f;border-radius:12px;color:#c5d3e3}.document-footer span{display:block;color:#8da7c1;margin-top:5px}
+.backtop{background:#52d6e8;color:#071521;border-radius:9px;font-weight:900}
+@media(max-width:760px){.layout{padding:12px}.sidebar{position:relative;top:auto;max-height:none;margin-bottom:12px}.cover{padding:34px 23px;min-height:350px}.cover h1{font-size:39px}.cover:after{width:140px;height:140px;right:4%;top:55%;opacity:.5}.section{padding:23px 18px!important}.section-summary{font-size:13.5px}}
+</style><div class="app-shell">
+<header class="topbar"><a class="brand" href="#top"><span class="brand-mark">V</span><span>VISUAL SYSTEMS<small>AI VISUAL CREATION NOTES</small></span></a><div class="top-meta">AI 视觉创作方法论　/　实操手册</div></header>
+<div class="layout" id="top">
+<aside class="sidebar"><div class="sidebar-label">IN THIS GUIDE</div><div class="sidebar-title">内容导航</div><nav class="side-nav"><a href="#control"><span>01</span>创作者必须掌握主动权</a><a href="#brtr"><span>02</span>BRTR 是脚手架，不是每轮都要背诵的仪式</a><a href="#prompt-core"><span>03</span>先说画面里能看见什么</a><a href="#six-controls"><span>04</span>六个变量决定画面是否听话</a><a href="#direct-model"><span>05</span>警惕语言模型在中间替你“翻译”</a><a href="#edit-or-regenerate"><span>06</span>什么时候改图，什么时候重生成</a><a href="#video-prompt"><span>07</span>从静态画面进入时间轴</a><a href="#assets-storyboard"><span>08</span>每张参考图都要有明确职责</a><a href="#model-testing"><span>09</span>不要把“最新”当成“最适合”</a><a href="#director-thinking"><span>10</span>当技术门槛降低，镜头选择成为差异</a><a href="#practice"><span>11</span>把方法变成下一次作业</a><a href="#source-review"><span>12</span>Items requiring verification</a></nav><div class="sidebar-note">先看核心结论，再按章节深入。</div></aside>
+<main class="document"><header class="cover"><div class="cover-content"><p class="eyebrow">AI 视觉创作方法论</p><h1>从提示词到镜头控制</h1><p class="cover-subtitle">AI 图像与视频创作实操手册｜从学员作业点评中提炼的沟通、控图、改图与视频生产方法</p></div><div class="cover-source">Source: Whisper 转写稿：2026-11-26 20-00-31.txt</div></header><section class="section" id="summary"><div class="section-head"><div><p class="eyebrow">Executive summary</p><h2>Read this first</h2></div><div class="section-index">01</div></div><div class="summary-grid"><article class="card summary-card"><span class="summary-number">1</span><p>AI 只是执行工具：创作者必须明确目标、视觉关系和修改方向，不能把最终判断交给模型。</p></article><article class="card summary-card"><span class="summary-number">2</span><p>提示词的核心不是术语越多越好，而是把主体、环境、景别、位置、朝向和画面关系说清楚。</p></article><article class="card summary-card"><span class="summary-number">3</span><p>小问题适合定向改图；构图、机位或空间关系错了，应回到提示词重新生成。</p></article><article class="card summary-card"><span class="summary-number">4</span><p>图片控制是视频控制的基础；视频还要补充运镜、动作顺序、结束状态和素材角色。</p></article><article class="card summary-card"><span class="summary-number">5</span><p>模型各有边界，稳定产出来自持续测试、逐项迭代和对可用片段的剪辑组合。</p></article></div><div class="component"><h3 class="component-heading">Contents</h3><ol class="key-points"><li><a href="#control">创作者必须掌握主动权</a></li><li><a href="#brtr">BRTR 是脚手架，不是每轮都要背诵的仪式</a></li><li><a href="#prompt-core">先说画面里能看见什么</a></li><li><a href="#six-controls">六个变量决定画面是否听话</a></li><li><a href="#direct-model">警惕语言模型在中间替你“翻译”</a></li><li><a href="#edit-or-regenerate">什么时候改图，什么时候重生成</a></li><li><a href="#video-prompt">从静态画面进入时间轴</a></li><li><a href="#assets-storyboard">每张参考图都要有明确职责</a></li><li><a href="#model-testing">不要把“最新”当成“最适合”</a></li><li><a href="#director-thinking">当技术门槛降低，镜头选择成为差异</a></li><li><a href="#practice">把方法变成下一次作业</a></li></ol></div></section><section class="section" id="control"><div class="section-head"><div><p class="eyebrow">核心原则</p><h2>创作者必须掌握主动权</h2></div><div class="section-index">02</div></div><p class="section-summary">真正的能力不是让 AI 替你决定，而是让 AI 准确执行你的视觉意图。</p><figure class="component"><div class="visual-map">
+<svg aria-label="AI视觉创作闭环" role="img" viewbox="0 0 920 250" xmlns="http://www.w3.org/2000/svg">
+<defs><lineargradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2864e8"></stop><stop offset="1" stop-color="#72a6ff"></stop></lineargradient></defs>
+<path d="M90 94H830" opacity=".18" stroke="currentColor" stroke-dasharray="5 7" stroke-width="2"></path>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<g><rect fill="#eaf1ff" height="94" rx="16" stroke="#9abaff" width="130" x="20" y="45"></rect><text fill="#1d4ed8" font-size="12" font-weight="700" x="85" y="78">01</text><text fill="#142b52" font-size="17" font-weight="700" x="85" y="108">定义目标</text></g>
+<g><rect fill="#eef2ff" height="94" rx="16" stroke="#a5b4fc" width="130" x="176" y="45"></rect><text fill="#4338ca" font-size="12" font-weight="700" x="241" y="78">02</text><text fill="#24245c" font-size="17" font-weight="700" x="241" y="108">编写提示</text></g>
+<g><rect fill="#e9f8f2" height="94" rx="16" stroke="#8bd8bd" width="130" x="332" y="45"></rect><text fill="#047857" font-size="12" font-weight="700" x="397" y="78">03</text><text fill="#124b3d" font-size="17" font-weight="700" x="397" y="108">生成画面</text></g>
+<g><rect fill="#fff5e8" height="94" rx="16" stroke="#f5c98a" width="130" x="488" y="45"></rect><text fill="#b45309" font-size="12" font-weight="700" x="553" y="78">04</text><text fill="#78420d" font-size="17" font-weight="700" x="553" y="108">审片判断</text></g>
+<g><rect fill="#f3efff" height="94" rx="16" stroke="#c4b5fd" width="130" x="644" y="45"></rect><text fill="#6d28d9" font-size="12" font-weight="700" x="709" y="78">05</text><text fill="#432475" font-size="17" font-weight="700" x="709" y="108">定向修改</text></g>
+<g><rect fill="#eaf1ff" height="94" rx="16" stroke="#9abaff" width="100" x="800" y="45"></rect><text fill="#1d4ed8" font-size="12" font-weight="700" x="850" y="78">06</text><text fill="#142b52" font-size="16" font-weight="700" x="850" y="108">剪辑复用</text></g>
+</g>
+<g fill="none" stroke="url(#g)" stroke-linecap="round" stroke-width="3"><path d="M151 92l12-8v16zM307 92l12-8v16zM463 92l12-8v16zM619 92l12-8v16zM775 92l12-8v16z"></path><path d="M850 150C850 220 85 220 85 150" stroke-dasharray="7 7"></path></g>
+<text fill="currentColor" font-family="Arial,sans-serif" font-size="13" opacity=".65" text-anchor="middle" x="465" y="242">不是一次性生成，而是持续校准的创作闭环</text>
+</svg>
+</div><figcaption>控制力来自一个持续闭环：先定义目标，再生成、审片、修正并复用。</figcaption></figure><div class="component"><div class="cards cols-3"><article class="card tone-blue"><h3>你来定义</h3><p>目标、风格、叙事重点、构图关系与验收标准。</p><span class="tag">创作者职责</span></article><article class="card tone-green"><h3>模型来执行</h3><p>根据明确输入生成图像、视频或修改版本。</p><span class="tag">工具职责</span></article><article class="card tone-yellow"><h3>结果要复审</h3><p>判断偏差来自表达、模型边界，还是参考素材的结构锁定。</p><span class="tag">反馈职责</span></article></div></div><aside class="component callout warning"><h3>常见失控点</h3><p>让语言模型自动补全需求、接受它主动推荐的新方向，或反复整段重写提示词，都会让作品逐渐偏离原始目标。</p></aside></section><section class="section" id="brtr"><div class="section-head"><div><p class="eyebrow">沟通框架</p><h2>BRTR 是脚手架，不是每轮都要背诵的仪式</h2></div><div class="section-index">03</div></div><p class="section-summary">框架用于建立清晰上下文；上下文建立后，反馈应该更短、更直接、更具体。</p><div class="component"><h3 class="component-heading">一轮有效沟通</h3><div class="flow"><article class="flow-step"><h3>建立上下文</h3><p>解释任务背景、目标、角色和输出要求。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>一次一件事</h3><p>每轮只处理一个主要问题，减少指令竞争。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>指出偏差</h3><p>明确哪句话、哪个元素或哪种感觉不符合预期。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>给出方向</h3><p>说明要保留什么、改成什么、哪些内容不要动。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>验收结果</h3><p>对照原目标判断，而不是被模型的新建议带走。</p></article></div></div><div class="component"><h3 class="component-heading">低效与高效反馈对照</h3><div class="table-wrap"><table><thead><tr><th scope="col">场景</th><th scope="col">低效做法</th><th scope="col">定向做法</th></tr></thead><tbody><tr><td>只有一个词不自然</td><td>重新发送整套框架与全文</td><td>指出具体词语，说明语气问题并要求替换</td></tr><tr><td>画面主体位置不对</td><td>只说“不好看，再来一张”</td><td>指定主体在画面左/右、占比、朝向和参照物</td></tr><tr><td>模型提出额外方向</td><td>顺着建议继续扩写</td><td>回到原目标，仅采纳与目标一致的部分</td></tr></tbody></table></div></div><aside class="component callout info"><h3>关于 BRTR 缩写</h3><p>这是课程中的沟通结构。若模型不知道该缩写，必须说明每个部分承担的功能；只抛出四个字母不会自动带来高质量结果。</p></aside></section><section class="section" id="prompt-core"><div class="section-head"><div><p class="eyebrow">图片提示词</p><h2>先说画面里能看见什么</h2></div><div class="section-index">04</div></div><p class="section-summary">提示词的基础骨架是风格、主体与环境；技术词只在确实需要时补充。</p><div class="component"><h3 class="component-heading">从基础到精确</h3><div class="flow"><article class="flow-step"><h3>风格</h3><p>确定摄影、插画、写实、动画或其他视觉语言。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>主体</h3><p>说明人物或物体是谁、在做什么、最重要的可见特征。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>环境</h3><p>交代地点、时间、光线及与叙事有关的背景元素。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>关系</h3><p>补充景别、位置、朝向、前后层次和画幅比例。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>技术约束</h3><p>只有在影响结果时才加入镜头、渲染或材质词。</p></article></div></div><div class="component"><div class="cards cols-3"><article class="card tone-green"><h3>写可见事实</h3><p>把“孤独”转为独自站立、空旷空间、远离人群等可视信息。</p></article><article class="card tone-yellow"><h3>少写抽象剧情</h3><p>不要期待模型从大段内心活动自动推导出准确构图。</p></article><article class="card tone-red"><h3>谨慎堆技术词</h3><p>OC、C4D 等词可能把画面推向并不需要的渲染风格。</p></article></div></div></section><section class="section" id="six-controls"><div class="section-head"><div><p class="eyebrow">控图方法</p><h2>六个变量决定画面是否听话</h2></div><div class="section-index">05</div></div><p class="section-summary">先锁定一个主体，再用它作为坐标系描述其他元素。</p><div class="component"><div class="cards cols-3"><article class="card tone-blue"><h3>01 景别</h3><p>远景、全景、中景、近景决定主体在画面中的比例与信息密度。</p></article><article class="card tone-green"><h3>02 位置</h3><p>说明主体位于左、右、中央、前景或背景，以及大致占比。</p></article><article class="card tone-yellow"><h3>03 朝向</h3><p>交代正面、侧面、背面及人物面向的具体对象。</p></article><article class="card tone-purple"><h3>04 视线</h3><p>人物在看镜头、另一角色或画外，视线会改变叙事关系。</p></article><article class="card tone-red"><h3>05 空间参照</h3><p>用“人物 A 的右侧”“桌子后方”等关系定位其他元素。</p></article><article class="card tone-neutral"><h3>06 画幅</h3><p>横竖比例不只改变裁切，也会改变主体间距与环境占比。</p></article></div></div><div class="component"><h3 class="component-heading">避免自相矛盾</h3><ul class="key-points"><li>如果人物背对镜头，不要同时详细描述正脸表情，否则模型可能强行把脸转回来。</li><li>先确定主角，再描述其他人物相对主角的位置，比同时描述所有对象更稳定。</li><li>需要亲近关系时，除了写“靠近”，还要选择能容纳这种关系的画幅和景别。</li></ul></div></section><section class="section" id="direct-model"><div class="section-head"><div><p class="eyebrow">模型链路</p><h2>警惕语言模型在中间替你“翻译”</h2></div><div class="section-index">06</div></div><p class="section-summary">聊天模型可能利用上下文自动改写你的图像请求，但改写过程会降低可控性。</p><div class="component"><h3 class="component-heading">两种工作方式</h3><div class="table-wrap"><table><thead><tr><th scope="col">方式</th><th scope="col">优点</th><th scope="col">风险</th><th scope="col">适用场景</th></tr></thead><tbody><tr><td>聊天模型转译后出图</td><td>上手快，可利用对话上下文</td><td>中间改写不可见，创作者难判断偏差来源</td><td>快速探索、低风险草图</td></tr><tr><td>直接编写图片提示词</td><td>输入与结果关系清楚，便于逐项测试</td><td>前期需要学习视觉描述</td><td>训练控图能力、稳定生产</td></tr></tbody></table></div></div><aside class="component callout success"><h3>学习阶段的建议</h3><p>把明确的图片提示词直接交给图片模型，并记录每次只改了哪个变量。这样才能知道景别、构图或措辞究竟造成了什么变化。</p></aside></section><section class="section" id="edit-or-regenerate"><div class="section-head"><div><p class="eyebrow">迭代决策</p><h2>什么时候改图，什么时候重生成</h2></div><div class="section-index">07</div></div><p class="section-summary">决策关键不是修改幅度的字数，而是问题是否触及画面的底层结构。</p><div class="component"><h3 class="component-heading">快速判断</h3><div class="flow"><article class="flow-step"><h3>定位问题</h3><p>是局部细节，还是构图、机位、空间关系？</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>局部问题</h3><p>颜色、配饰、小范围表情或单一物件可优先编辑。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>结构问题</h3><p>景别、人物站位、镜头方向错误时回到提示词。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>重新生成</h3><p>用纠正后的完整关系建立新的画面结构。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>对照验收</h3><p>保留有效变量，只继续修改仍不合格的部分。</p></article></div></div><div class="component"><div class="cards cols-2"><article class="card tone-green"><h3>适合编辑</h3><p>改衣服颜色、移除小物体、修正轻微表情、补充局部细节。</p><span class="tag">保留原结构</span></article><article class="card tone-red"><h3>适合重生成</h3><p>人物方向错误、主体比例失衡、机位不对、前后关系错误、构图整体偏离。</p><span class="tag">重建结构</span></article></div></div><aside class="component callout warning"><h3>参考图会锁住错误</h3><p>在同一张参考图上连续修补，模型往往会保留原有结构。若核心构图已经错了，继续编辑通常只会让错误更顽固。</p></aside></section><section class="section" id="video-prompt"><div class="section-head"><div><p class="eyebrow">视频控制</p><h2>从静态画面进入时间轴</h2></div><div class="section-index">08</div></div><p class="section-summary">视频提示词不仅描述画面，还要描述镜头和动作如何随时间变化。</p><div class="component"><h3 class="component-heading">视频提示词的时间结构</h3><div class="flow"><article class="flow-step"><h3>起始画面</h3><p>确认景别、构图、角色位置和初始状态。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>镜头运动</h3><p>说明推、拉、摇、移、跟随或保持固定。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>动作顺序</h3><p>按先后写角色动作、互动或台词，不要全部挤在一句。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>变化节点</h3><p>指出情绪、姿态、环境或新角色在何时发生变化。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>结束状态</h3><p>定义镜头最终停在哪里、角色最终处于什么状态。</p></article></div></div><aside class="component callout info"><h3>情绪变化属于过程</h3><p>如果重点是角色从平静到愤怒，起始图不必同时承载两种情绪。让视频动作和表演完成变化，通常比把所有信息塞进首帧更自然。</p></aside></section><section class="section" id="assets-storyboard"><div class="section-head"><div><p class="eyebrow">生产资产</p><h2>每张参考图都要有明确职责</h2></div><div class="section-index">09</div></div><p class="section-summary">角色、道具、场景和比例参考是生产资产，不是越多越好。</p><div class="component"><div class="cards cols-4"><article class="card tone-blue"><h3>角色转面</h3><p>稳定角色面部、服装与不同角度的识别特征。</p></article><article class="card tone-green"><h3>道具图</h3><p>固定关键物件的形状、材质、颜色和使用方式。</p></article><article class="card tone-yellow"><h3>场景图</h3><p>统一空间布局、光线、环境风格和地理关系。</p></article><article class="card tone-purple"><h3>比例参考</h3><p>明确人物与物体、人物彼此之间的真实尺度。</p></article></div></div><div class="component"><h3 class="component-heading">提交素材前</h3><div class="checklist"><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>为每张图写清楚用途：角色一致性、场景布局、构图参考或动作参考。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>删除与目标无关、可能引起模型误读的图片。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>检查不同参考图之间是否存在服装、比例、光线或空间冲突。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>先用分镜确定镜头功能，再决定哪些镜头需要单独生成资产。</span></div></div></div></section><section class="section" id="model-testing"><div class="section-head"><div><p class="eyebrow">模型选择</p><h2>不要把“最新”当成“最适合”</h2></div><div class="section-index">10</div></div><p class="section-summary">不同语言、图像和视频模型各有强项；同一个任务应通过小样测试选择。</p><div class="component"><h3 class="component-heading">低成本模型测试</h3><div class="flow"><article class="flow-step"><h3>固定任务</h3><p>用同一目标、同一输入与同一验收标准。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>小样对比</h3><p>先生成短片段或低成本版本，不直接投入全片。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>记录边界</h3><p>观察角色一致性、动作、构图、文字理解和稳定性。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>分配职责</h3><p>让不同模型承担它们更擅长的环节。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>剪辑组装</h3><p>从不完美结果中保留可用镜头或片段。</p></article></div></div><div class="component"><h3 class="component-heading">面对“废片”的正确思路</h3><ul class="key-points"><li>长视频很难一次生成完全无缺陷，先判断片段是否局部可用。</li><li>一个镜头前半段可用、后半段失控时，可以只保留有效区间。</li><li>质量来自多轮生成、筛选与剪辑，而不是等待一次完美抽奖。</li></ul></div></section><section class="section" id="director-thinking"><div class="section-head"><div><p class="eyebrow">能力升级</p><h2>当技术门槛降低，镜头选择成为差异</h2></div><div class="section-index">11</div></div><p class="section-summary">AI 缩小了制作技术差距，但不会自动赋予创作者视觉判断和叙事能力。</p><div class="component"><div class="cards cols-3"><article class="card tone-blue"><h3>看懂镜头</h3><p>看片时观察景别、机位、运动和剪辑如何传递信息。</p></article><article class="card tone-green"><h3>先模仿再变化</h3><p>从参考镜头学习结构，再替换人物、环境和叙事目的。</p></article><article class="card tone-purple"><h3>学会暗示</h3><p>不必把事件全部正面展示，可用反应、声音、空镜或结果表达。</p></article></div></div><aside class="component callout success"><h3>最终竞争力</h3><p>能否选择最有效的镜头、建立清楚的视觉关系，并在模型失败时知道下一步该改什么。</p></aside></section><section class="section" id="practice"><div class="section-head"><div><p class="eyebrow">行动清单</p><h2>把方法变成下一次作业</h2></div><div class="section-index">12</div></div><p class="section-summary">用一个短场景完成从提示词、控图到视频镜头的闭环训练。</p><div class="component"><h3 class="component-heading">建议练习</h3><div class="checklist"><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>用一句话写清场景的叙事目标和观众应感受到的重点。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>写出风格、主体、环境，再补充六个控图变量中真正需要的部分。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>直接测试图片模型，每轮只修改一个变量并保存对照结果。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>判断失败属于局部细节还是底层结构，选择编辑或重生成。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>为可用图片添加运镜、动作顺序、变化节点和结束状态。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>给每张参考图标注用途，再生成一段短视频小样。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>从结果中剪出可用片段，并记录该模型的优势与限制。</span></div></div></div><div class="component"><h3 class="component-heading">发布前质量检查</h3><div class="table-wrap"><table><thead><tr><th scope="col">检查维度</th><th scope="col">必须回答的问题</th></tr></thead><tbody><tr><td>目标</td><td>这一镜头在故事中承担什么功能？</td></tr><tr><td>构图</td><td>主体比例、位置、朝向和空间关系是否明确？</td></tr><tr><td>一致性</td><td>角色、道具、场景和比例参考是否互相冲突？</td></tr><tr><td>时间</td><td>动作顺序和结束状态是否清楚？</td></tr><tr><td>迭代</td><td>这次修改是否只解决了已定位的问题？</td></tr><tr><td>剪辑</td><td>不完美生成中是否仍有可复用的有效片段？</td></tr></tbody></table></div></div></section><section class="section" id="source-review"><div class="section-head"><div><p class="eyebrow">Source review</p><h2>Items requiring verification</h2></div><div class="section-index">13</div></div><p class="section-summary">These points were uncertain or require independent checking.</p><div class="component"><div class="checklist"><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>转写稿中“即梦”多次可能被识别为“吉梦”或“寂寞”，“提示词”也有“铁字词、题日词、体育词”等误识别。 Source: 涉及图片生成与提示词讨论的段落. Check: 如需保留逐字引用，请对照原视频音轨或画面字幕.</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>“控图”在部分位置可能被识别为“空图”；Codex 及其他产品或模型名称也存在同音误识别。 Source: 工具名称、模型名称和工作流示例. Check: 对照课程画面中的产品界面或官方拼写.</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>转写中出现的具体模型版本、价格与能力评价属于讲者当时的经验判断，可能随产品更新而变化。 Source: 模型对比、付费与版本讨论. Check: 实际选型前查阅对应产品的当前官方说明并重新测试.</span></div></div></div></section>
+<footer class="document-footer"><b>从提示词到镜头控制</b><span>Generated with video-to-visual-document · 2026-11-29</span></footer></main>
+</div>
+<a class="backtop" href="#top">↑</a>
+</div><script>
+        (function(){const links=[...document.querySelectorAll('.side-nav a')];const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}),{rootMargin:'-18% 0px -68% 0px'});targets.forEach(t=>io.observe(t));})();
+        </script></body>
+</html>
