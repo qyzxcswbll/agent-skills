@@ -6,7 +6,7 @@
 
 ## Visual Reference
 
-![Dark Technical Visual Explainer](references/reference.svg)
+![深色技术可视化图解参考图](https://raw.githubusercontent.com/qyzxcswbll/agent-skills/main/dark-technical-visual-explainer/references/reference.svg)
 
 ## Contents
 
