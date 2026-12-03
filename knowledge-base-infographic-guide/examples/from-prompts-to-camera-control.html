@@ -1,0 +1,297 @@
+<!doctype html>
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="从提示词到镜头控制：AI图像与视频创作的可视化教程" name="description"/>
+<title>从提示词到镜头控制｜知识库式信息图教程</title>
+<style>
+:root{--blue:#1767d8;--blue-deep:#0f4fb6;--ink:#14233d;--text:#25364f;--muted:#66758d;--paper:#fff;--canvas:#eef3fa;--line:#d9e4f2;--pale-blue:#e8f3ff;--pale-yellow:#fff3c9;--pale-orange:#fff0df;--pale-pink:#ffe9ef;--pale-purple:#f0eaff;--pale-green:#e5f7ee;--pale-cyan:#e2f7fa;--orange:#ef941e;--green:#16a276;--purple:#8256d8;--pink:#e75d79;--cyan:#16a9bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.68}a{color:inherit;text-decoration:none}
+.kb-shell{width:min(1460px,calc(100% - 28px));margin:14px auto 36px;background:#fff;border:4px solid var(--blue);border-radius:22px;overflow:hidden;box-shadow:0 8px 28px rgba(23,103,216,.13)}
+.kb-topbar{height:48px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-bottom:1px solid #dce7f5;color:#4f6078;font-size:12px}.kb-brand{display:flex;align-items:center;gap:8px;font-weight:800;color:#1a2e4d}.kb-logo{width:24px;height:24px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}.kb-crumb{color:#91a0b5}.kb-crumb strong{color:#344a69;font-weight:700}.kb-top-right{margin-left:auto;display:flex;align-items:center;gap:7px;color:#7c8ba0;font-size:11px}.kb-dot{width:7px;height:7px;border-radius:50%;background:#20ad7b}
+.kb-layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.kb-sidebar{background:#f4f8fe;border-right:1px solid #dbe6f4;padding:19px 13px 26px;min-width:0}.sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:0 9px 14px;border-bottom:1px solid #dce7f4}.sidebar-title{font-size:16px;font-weight:900;color:#152a4b}.sidebar-caption{font-size:9px;letter-spacing:.12em;color:#8a9bb2;font-weight:800}.tree-root{margin-top:15px}.tree-root-label{display:flex;align-items:center;gap:8px;padding:8px 9px;color:#324966;font-size:12px;font-weight:800}.root-icon{width:18px;height:18px;border-radius:5px;background:#dbeaff;color:#1767d8;display:grid;place-items:center;font-size:11px}
+.tree-folder{margin:5px 0 8px}.tree-folder-title{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:7px;color:#334d6d;font-size:11px}.tree-chevron{font-size:10px;color:#8193ab}.folder-icon{color:#1a78d5;font-size:13px}.tree-folder-title b{font-size:11px;font-weight:800}.tree-children{margin-left:22px;padding-left:9px;border-left:1px solid #d8e4f2;display:flex;flex-direction:column;gap:3px}.tree-file{display:flex;align-items:flex-start;gap:7px;padding:7px 8px;border-radius:6px;color:#64748a;font-size:10.5px;line-height:1.45;transition:.15s}.tree-file:hover{background:#e9f2ff;color:#1767d8}.tree-file.active{background:#dcecff;color:#1457bd;font-weight:800;box-shadow:inset 3px 0 #1767d8}.file-icon{flex:0 0 13px;color:#8295ad;font-size:11px}.tree-file.active .file-icon{color:#1767d8}.sidebar-tip{margin:18px 5px 0;padding:11px 10px;border:1px solid #d9e8fa;background:#edf5ff;border-radius:8px;color:#647b98;font-size:10px;line-height:1.6}.sidebar-tip b{display:block;color:#315c91;margin-bottom:3px}
+.kb-main{min-width:0;background:#fff;padding:22px 25px 40px}.article-hero{position:relative;overflow:hidden;padding:25px 28px 21px;border:1px solid #dce8f8;border-radius:13px;background:linear-gradient(110deg,#f2f8ff 0%,#e8f3ff 62%,#f5f9ff 100%)}.article-hero:after{content:"";position:absolute;right:-36px;top:-78px;width:220px;height:220px;border:22px solid rgba(23,103,216,.06);border-radius:50%}.hero-eyebrow{font-size:10px;font-weight:900;letter-spacing:.15em;color:#2872d5}.hero-title{position:relative;z-index:1;margin:9px 0 7px;font-size:clamp(30px,3.6vw,45px);line-height:1.16;letter-spacing:-.035em;font-weight:950;color:#111d33}.hero-title .blue-word{color:#1767d8}.hero-subtitle{max-width:800px;margin:0;color:#526782;font-size:14px;line-height:1.7}.hero-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.hero-tags span{padding:4px 9px;border-radius:99px;background:#fff;border:1px solid #d9e8fb;color:#47709e;font-size:9px;font-weight:800}
+.intro-summary{margin-top:15px;padding:15px 17px;border-radius:11px;background:#eaf7f1;border:1px solid #cdebdc}.intro-summary .summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.intro-summary .card{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;background:rgba(255,255,255,.7);border:1px solid #d9eee3;border-radius:7px}.intro-summary .summary-number{flex:0 0 23px;width:23px;height:23px;margin:0;background:#16a276;color:#fff;border-radius:50%;font-size:10px}.intro-summary .card p{font-size:11.5px;color:#3c5c50;margin:0;line-height:1.55}.intro-summary .component{margin-top:12px}.intro-summary .component-heading{font-size:11px;color:#39735d;margin-bottom:5px}.intro-summary .key-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}.intro-summary .key-points li{padding:4px 0 4px 14px;border:0;font-size:10.5px;color:#527264}.intro-summary .key-points li:before{top:11px;width:5px;height:5px;background:#16a276}
+.chapter-block{margin-top:20px}.chapter-banner{display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:9px;background:#e8f3ff;border:1px solid #d2e5fb}.chapter-chip{flex:0 0 auto;padding:4px 9px;border-radius:6px;background:#ffe26b;color:#18243a;font-size:13px;font-weight:950}.chapter-banner h2{margin:0;color:#111d33;font-size:21px;font-weight:950;letter-spacing:-.025em;line-height:1.3}.chapter-side-note{margin-left:auto;color:#7d9fc9;font-size:8px;letter-spacing:.12em;font-weight:900;white-space:nowrap}
+.lesson-section{margin-top:12px;padding:0 0 13px;border-bottom:1px solid #e6edf6;scroll-margin-top:16px}.lesson-heading{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:var(--pale-blue);margin-bottom:10px}.lesson-heading h3{margin:0;color:#14233d;font-size:16px;line-height:1.35;font-weight:900}.lesson-kicker{font-size:8px;letter-spacing:.13em;color:#6481a5;font-weight:900;margin-bottom:2px;text-transform:uppercase}.lesson-no{flex:0 0 29px;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#1767d8;color:#fff;font-size:11px;font-weight:900}.lesson-heading.tone-orange{background:var(--pale-orange)}.lesson-heading.tone-orange .lesson-no{background:var(--orange)}.lesson-heading.tone-green{background:var(--pale-green)}.lesson-heading.tone-green .lesson-no{background:var(--green)}.lesson-heading.tone-purple{background:var(--pale-purple)}.lesson-heading.tone-purple .lesson-no{background:var(--purple)}.lesson-heading.tone-pink{background:var(--pale-pink)}.lesson-heading.tone-pink .lesson-no{background:var(--pink)}.lesson-heading.tone-cyan{background:var(--pale-cyan)}.lesson-heading.tone-cyan .lesson-no{background:var(--cyan)}
+.lesson-section .section-summary{margin:0 0 10px;padding:0 3px;color:#52657e;font-size:12.5px;line-height:1.7;max-width:920px}.component{margin-top:12px}.component-heading{font-size:11.5px;font-weight:900;color:#24456e;margin:0 0 7px}.cards{display:grid;gap:8px}.cards.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{min-width:0;padding:11px 12px;border:1px solid #e1eaf5;border-radius:8px;background:#fff;border-top:3px solid #2b77d2}.card.tone-blue{background:#edf6ff;border-color:#d7e9fb;border-top-color:#2675d4}.card.tone-green{background:#eaf8f1;border-color:#d4eddf;border-top-color:#1a9b72}.card.tone-yellow{background:#fff7e5;border-color:#f4e5bd;border-top-color:#e7a12b}.card.tone-purple{background:#f4efff;border-color:#e5dafb;border-top-color:#8b61d2}.card.tone-red{background:#fff0f1;border-color:#f5d9dc;border-top-color:#df6074}.card.tone-neutral{background:#f3f6fa;border-color:#e0e7ef;border-top-color:#8c9bb0}.card h3{font-size:12.5px;font-weight:900;color:#183354;margin:0 0 5px}.card p{font-size:11px;color:#4e627c;line-height:1.62;margin:0}.tag{display:inline-block;margin-top:7px;padding:3px 7px;border-radius:99px;background:#fff1c9;color:#95600a;font-size:9px;font-weight:900}
+.flow{display:flex;align-items:stretch;gap:5px}.flow-step{flex:1;min-width:0;padding:10px 9px;background:#f1f7ff;border:1px solid #d8e7f8;border-radius:8px}.flow-step h3{font-size:11.5px;color:#194d87;margin:0 0 4px;font-weight:900}.flow-step p{font-size:10px;color:#5b6f88;line-height:1.55;margin:0}.flow-arrow{display:flex;align-items:center;color:#2677d3;font-size:17px;font-weight:900}
+.quote{padding:14px 16px;background:#173d70;color:#fff;border-radius:9px;font-size:14px;line-height:1.6}.quote-attribution{margin-top:5px;color:#c8dbf1;font-size:10px}.callout{padding:10px 13px;border-radius:8px;background:#eaf4ff;border-left:4px solid #2675d4}.callout.warning{background:#fff6df;border-color:#e7a12b}.callout.success{background:#e8f7ef;border-color:#1a9b72}.callout.danger{background:#fff0f1;border-color:#df6074}.callout h3{font-size:11.5px;color:#1c426c;margin:0 0 4px;font-weight:900}.callout p{font-size:10.8px;color:#4c627c;line-height:1.6;margin:0}
+.table-wrap{overflow-x:auto;border:1px solid #dbe6f2;border-radius:8px}table{width:100%;border-collapse:collapse;background:#fff;font-size:10.8px}th{background:#dceeff;color:#174c8e;text-align:left;font-weight:900}th,td{padding:8px 9px;border-bottom:1px solid #e2eaf3;vertical-align:top;line-height:1.55}tbody tr:nth-child(even) td{background:#f3f8fe}tbody tr:last-child td{border-bottom:0}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:8px 11px;border-radius:8px;background:#eff8f3;border:1px solid #d8eee1}.check-item{display:flex;gap:7px;padding:7px 0;border-bottom:1px solid #dcece3;font-size:10.8px;line-height:1.55;color:#405f50}.check-box{width:14px;height:14px;flex:0 0 14px;margin-top:2px;border:2px solid #1b9b72;border-radius:3px;background:#fff}
+.key-points{padding:0;margin:0;list-style:none}.key-points li{position:relative;padding:5px 0 5px 16px;border-bottom:1px solid #e8eef5;font-size:11px;color:#50647d}.key-points li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:#2878d4}
+.visual-map{padding:10px;border:1px solid #d9e7f6;border-radius:9px;background:#f3f8ff}.visual-map svg{display:block;width:100%;height:auto}.content-image{display:block;width:100%;max-height:480px;object-fit:contain;border-radius:7px}figcaption{margin-top:5px;font-size:9.5px;color:#72849c}
+.prompt-label{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;background:#fff0a8;color:#74500b;font-size:9px;font-weight:900}.prompt-panel{margin-top:7px;padding:11px 13px;border:1px solid #d6e5f6;border-radius:8px;background:#edf5ff}.prompt-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#29435f;font:11px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.document-footer{margin-top:18px;padding:14px 16px;background:#eff5fc;border-radius:8px;color:#74859b;font-size:9px}.backtop{position:fixed;right:20px;bottom:18px;width:38px;height:38px;display:grid;place-items:center;background:#1767d8;color:white;border-radius:9px;font-size:19px;box-shadow:0 4px 12px #1767d833}
+@media(max-width:980px){.kb-layout{grid-template-columns:220px minmax(0,1fr)}.kb-main{padding:17px}.kb-sidebar{padding:15px 9px}.chapter-side-note{display:none}.cards.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.kb-shell{width:100%;margin:0;border-width:0;border-radius:0}.kb-topbar{height:43px;padding:0 12px}.kb-layout{display:block}.kb-sidebar{padding:10px 12px;border-right:0;border-bottom:1px solid #dbe6f4}.sidebar-top{padding-bottom:8px}.tree-root{margin-top:8px}.tree-root-label{padding:4px 6px}.tree-folder{margin:2px 0}.tree-folder-title{padding:4px 6px}.tree-children{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-left:14px;gap:1px 4px}.tree-file{padding:5px 6px;font-size:9.5px}.sidebar-tip{display:none}.kb-main{padding:12px}.article-hero{padding:19px 16px 16px}.hero-title{font-size:30px}.hero-subtitle{font-size:12px}.intro-summary{padding:11px}.intro-summary .summary-grid{grid-template-columns:1fr}.intro-summary .key-points{grid-template-columns:1fr}.chapter-block{margin-top:14px}.chapter-banner{padding:8px 9px;gap:7px}.chapter-banner h2{font-size:16px}.chapter-chip{font-size:11px}.lesson-section{margin-top:9px}.lesson-heading{padding:7px 9px}.lesson-heading h3{font-size:14px}.lesson-section .section-summary{font-size:12px}.cards.cols-2,.cards.cols-3,.cards.cols-4,.checklist{grid-template-columns:1fr}.flow{flex-direction:column;gap:4px}.flow-arrow{justify-content:center;transform:rotate(90deg);min-height:16px}table{font-size:10px}th,td{padding:7px}}
+@media print{body{background:#fff}.kb-shell{width:100%;margin:0;border:2px solid var(--blue);box-shadow:none}.kb-sidebar{display:none}.kb-layout{display:block}.kb-main{padding:12px}.backtop{display:none}.chapter-block{break-before:page}.lesson-section,.card,.callout,.table-wrap{break-inside:avoid}}
+</style>
+<style id="pdf-reference-refinement">
+/* Readability and layout refinement after visual review */
+.kb-shell{width:min(1280px,calc(100% - 32px))}
+.kb-layout{grid-template-columns:245px minmax(0,1fr)}
+.kb-main{padding:25px 30px 46px}
+.kb-sidebar{padding:20px 13px 28px}
+.tree-file{font-size:11.5px;line-height:1.5;padding:7px 8px}
+.tree-folder-title b{font-size:12px}
+.hero-title{font-size:clamp(34px,3.8vw,48px)}
+.hero-subtitle{font-size:15px;line-height:1.78}
+.intro-summary .card p{font-size:12.5px;line-height:1.65}
+.intro-summary .key-points li{font-size:11.5px}
+.chapter-banner h2{font-size:22px}
+.lesson-heading h3{font-size:17px}
+.lesson-kicker{font-size:9px}
+.lesson-section .section-summary{font-size:14px;line-height:1.78}
+.component-heading{font-size:13px}
+.card{padding:13px 14px}
+.card h3{font-size:14px}
+.card p{font-size:12.5px;line-height:1.72}
+.flow-step{padding:12px 11px}
+.flow-step h3{font-size:12.5px}
+.flow-step p{font-size:11.5px;line-height:1.65}
+.callout{padding:12px 15px}
+.callout h3{font-size:12.5px}
+.callout p{font-size:12px;line-height:1.7}
+table{font-size:12px}
+th,td{padding:9px 10px;line-height:1.65}
+.check-item{font-size:12px;line-height:1.65}
+.key-points li{font-size:12px;line-height:1.7}
+.visual-map{padding:14px 15px}
+.visual-map-title{font-size:13px;font-weight:900;color:#244d7b;margin:0 0 8px}
+.prompt-panel pre{font-size:12px;line-height:1.8}
+@media(max-width:980px){
+ .kb-layout{grid-template-columns:220px minmax(0,1fr)}
+ .kb-main{padding:18px}
+}
+@media(max-width:720px){
+ .kb-shell{width:100%}
+ .kb-main{padding:13px}
+ .hero-title{font-size:32px}
+ .lesson-section .section-summary{font-size:13px}
+ .card p{font-size:12.5px}
+ .flow-step p{font-size:12px}
+ table{font-size:11px}
+ th,td{padding:8px}
+}
+</style><style id="balanced-colour-and-centered-badges">
+/* Balanced refinement: preserve the original visual strength, soften only large surfaces */
+:root{
+  /* Keep the original blue identity and colourful chapter accents. */
+  --blue:#1767d8;
+  --blue-deep:#0f4fb6;
+  --ink:#14233d;
+  --text:#34465e;
+  --muted:#66758d;
+
+  /* Slightly calmer canvas and pale surfaces, not washed-out. */
+  --canvas:#f0f3f7;
+  --pale-blue:#edf4fb;
+  --pale-yellow:#fff5d9;
+  --pale-orange:#fff2e5;
+  --pale-pink:#fceef1;
+  --pale-purple:#f3effb;
+  --pale-green:#edf6f0;
+  --pale-cyan:#eaf5f7;
+}
+
+/* Preserve the strong blue frame, but reduce its surrounding glow. */
+body{background:#f0f3f7;color:#26364b}
+.kb-shell{
+  border-color:#1767d8;
+  box-shadow:0 5px 20px rgba(23,103,216,.09);
+}
+
+/* Keep the knowledge-base sidebar, soften its background only. */
+.kb-sidebar{background:#f5f8fc;border-right-color:#dfe7f0}
+.tree-file.active{
+  background:#e5effb;
+  color:#185db7;
+  box-shadow:inset 3px 0 #2878d4;
+}
+.tree-file:hover{background:#edf3fa;color:#1e65bd}
+
+/* Keep the blue hero strong; reduce the pale background contrast. */
+.article-hero{
+  background:linear-gradient(110deg,#f3f8fd 0%,#eaf3fc 62%,#f6f9fc 100%);
+  border-color:#dce8f5;
+}
+.hero-title{color:#14233d}
+.hero-title .blue-word{color:#1767d8}
+.hero-subtitle{color:#536981}
+.hero-tags span{background:#fff;border-color:#dce7f2;color:#4e6f93}
+
+/* Summary panel: calm mint, while keeping the green number badges clear. */
+.intro-summary{
+  background:#edf6f0;
+  border-color:#d6e8dc;
+}
+.intro-summary .card{
+  background:rgba(255,255,255,.82);
+  border-color:#dfeae2;
+}
+.intro-summary .card p{color:#405b4d}
+.intro-summary .component-heading{color:#3d7158}
+.intro-summary .key-points li{color:#526c5d}
+.intro-summary .key-points li:before{background:#278b68}
+
+/* Number badges: fixed-size flex boxes with exact horizontal/vertical centering. */
+.intro-summary .summary-number,
+.lesson-heading .lesson-no{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 28px !important;
+  width:28px !important;
+  min-width:28px !important;
+  height:28px !important;
+  min-height:28px !important;
+  margin:0 !important;
+  padding:0 !important;
+  line-height:1 !important;
+  text-align:center !important;
+  text-indent:0 !important;
+  font-family:Arial,"Microsoft YaHei",sans-serif !important;
+  font-size:11px !important;
+  font-weight:800 !important;
+  font-variant-numeric:tabular-nums;
+  border-radius:50% !important;
+  box-sizing:border-box !important;
+  transform:none !important;
+}
+
+/* Restore a confident accent on number circles; do not fade them. */
+.intro-summary .summary-number{
+  background:#278b68 !important;
+  color:#fff !important;
+}
+.lesson-heading.tone-blue .lesson-no{background:#2878d4 !important;color:#fff !important}
+.lesson-heading.tone-orange .lesson-no{background:#e28d22 !important;color:#fff !important}
+.lesson-heading.tone-green .lesson-no{background:#219a70 !important;color:#fff !important}
+.lesson-heading.tone-purple .lesson-no{background:#8055cc !important;color:#fff !important}
+.lesson-heading.tone-pink .lesson-no{background:#dc6078 !important;color:#fff !important}
+.lesson-heading.tone-cyan .lesson-no{background:#159eb2 !important;color:#fff !important}
+
+/* Keep colourful section bands, but make their fill less fluorescent. */
+.lesson-heading.tone-blue{background:#eaf2fb}
+.lesson-heading.tone-orange{background:#fbf0e3}
+.lesson-heading.tone-green{background:#eaf4ed}
+.lesson-heading.tone-purple{background:#f0ecf8}
+.lesson-heading.tone-pink{background:#f8ecef}
+.lesson-heading.tone-cyan{background:#e9f3f5}
+.lesson-heading h3{color:#172a45}
+
+/* Preserve card category accents; only soften the card fill and text contrast slightly. */
+.card.tone-blue{background:#f0f5fb;border-color:#dce7f2;border-top-color:#2675d4}
+.card.tone-green{background:#edf5ef;border-color:#dce9df;border-top-color:#1a9b72}
+.card.tone-yellow{background:#fbf5e8;border-color:#eee4cf;border-top-color:#e7a12b}
+.card.tone-purple{background:#f2eff8;border-color:#e5def0;border-top-color:#8b61d2}
+.card.tone-red{background:#faeff0;border-color:#eedfe1;border-top-color:#df6074}
+.card.tone-neutral{background:#f2f5f8;border-color:#e1e7ed;border-top-color:#8c9bb0}
+.card h3{color:#1b3555}
+.card p{color:#4d6078}
+
+/* Keep semantic callouts recognisable, with softer background fills. */
+.callout{background:#edf4fb}
+.callout.warning{background:#fbf5e6}
+.callout.success{background:#edf5ef}
+.callout.danger{background:#faeff0}
+.callout p{color:#4c6078}
+
+/* Tables: lower the white flash, retain a clearly visible blue header. */
+.table-wrap{border-color:#dce6f0}
+th{background:#e3edf7;color:#214d7c}
+td{color:#4a5d74;border-bottom-color:#e4ebf2}
+tbody tr:nth-child(even) td{background:#f3f7fb}
+
+/* Mobile badge geometry stays identical and centered. */
+@media(max-width:720px){
+  .intro-summary .summary-number,
+  .lesson-heading .lesson-no{
+    flex-basis:28px !important;
+    width:28px !important;
+    min-width:28px !important;
+    height:28px !important;
+    min-height:28px !important;
+  }
+}
+</style></head>
+<body>
+<div class="kb-shell">
+<header class="kb-topbar">
+<div class="kb-brand"><span class="kb-logo">V</span><span>视觉创作知识库</span></div>
+<span class="kb-crumb">AI 创作课程　›　图像与视频控制　›　<strong>从提示词到镜头控制</strong></span>
+<div class="kb-top-right"><span class="kb-dot"></span> 教程文档 <span>·</span> 13 个内容模块</div>
+</header>
+<div class="kb-layout">
+<aside class="kb-sidebar">
+<div class="sidebar-top"><div class="sidebar-title">目录</div><div class="sidebar-caption">DOCUMENT TREE</div></div>
+<div class="tree-root">
+<div class="tree-root-label"><span class="root-icon">⌂</span><span>AI 视觉创作课程</span></div>
+<a class="tree-file active" data-target="article-top" href="#article-top"><span class="file-icon">▤</span><span>导读：核心结论</span></a><div class="tree-folder"><div class="tree-folder-title"><span class="tree-chevron">▾</span><span class="folder-icon">▰</span><b>先建立创作者的控制权</b></div><div class="tree-children"><a class="tree-file" data-target="control" href="#control"><span class="file-icon">▤</span><span>创作者必须掌握主动权</span></a><a class="tree-file" data-target="brtr" href="#brtr"><span class="file-icon">▤</span><span>BRTR 是脚手架，不是每轮都要背诵的仪式</span></a></div></div><div class="tree-folder"><div class="tree-folder-title"><span class="tree-chevron">▾</span><span class="folder-icon">▰</span><b>把画面准确地说出来</b></div><div class="tree-children"><a class="tree-file" data-target="prompt-core" href="#prompt-core"><span class="file-icon">▤</span><span>先说画面里能看见什么</span></a><a class="tree-file" data-target="six-controls" href="#six-controls"><span class="file-icon">▤</span><span>六个变量决定画面是否听话</span></a><a class="tree-file" data-target="direct-model" href="#direct-model"><span class="file-icon">▤</span><span>警惕语言模型在中间替你“翻译”</span></a></div></div><div class="tree-folder"><div class="tree-folder-title"><span class="tree-chevron">▾</span><span class="folder-icon">▰</span><b>从静态画面走向镜头控制</b></div><div class="tree-children"><a class="tree-file" data-target="edit-or-regenerate" href="#edit-or-regenerate"><span class="file-icon">▤</span><span>什么时候改图，什么时候重生成</span></a><a class="tree-file" data-target="video-prompt" href="#video-prompt"><span class="file-icon">▤</span><span>从静态画面进入时间轴</span></a><a class="tree-file" data-target="assets-storyboard" href="#assets-storyboard"><span class="file-icon">▤</span><span>每张参考图都要有明确职责</span></a></div></div><div class="tree-folder"><div class="tree-folder-title"><span class="tree-chevron">▾</span><span class="folder-icon">▰</span><b>测试、判断与实战练习</b></div><div class="tree-children"><a class="tree-file" data-target="model-testing" href="#model-testing"><span class="file-icon">▤</span><span>不要把“最新”当成“最适合”</span></a><a class="tree-file" data-target="director-thinking" href="#director-thinking"><span class="file-icon">▤</span><span>当技术门槛降低，镜头选择成为差异</span></a><a class="tree-file" data-target="practice" href="#practice"><span class="file-icon">▤</span><span>把方法变成下一次作业</span></a><a class="tree-file" data-target="source-review" href="#source-review"><span class="file-icon">▤</span><span>Items requiring verification</span></a></div></div>
+<div class="sidebar-tip"><b>阅读方式</b>先看导读，再按章节学习。每个模块都可以单独定位和复习。</div>
+</div>
+</aside>
+<main class="kb-main">
+<header class="article-hero" id="article-top">
+<div class="hero-eyebrow">AI VISUAL CREATION · PRACTICAL GUIDE</div>
+<h1 class="hero-title">从提示词到<span class="blue-word">镜头控制</span></h1>
+<p class="hero-subtitle">AI 图像与视频创作实操手册｜从创作者控制权、提示词表达、画面迭代，到视频运镜与镜头选择。</p>
+<div class="hero-tags"><span>提示词工程</span><span>AI 图片生成</span><span>控图方法</span><span>视频生成</span><span>镜头语言</span></div>
+</header>
+<section class="intro-summary" id="summary"><div class="summary-grid"><article class="card summary-card"><span class="summary-number">1</span><p>AI 只是执行工具：创作者必须明确目标、视觉关系和修改方向，不能把最终判断交给模型。</p></article><article class="card summary-card"><span class="summary-number">2</span><p>提示词的核心不是术语越多越好，而是把主体、环境、景别、位置、朝向和画面关系说清楚。</p></article><article class="card summary-card"><span class="summary-number">3</span><p>小问题适合定向改图；构图、机位或空间关系错了，应回到提示词重新生成。</p></article><article class="card summary-card"><span class="summary-number">4</span><p>图片控制是视频控制的基础；视频还要补充运镜、动作顺序、结束状态和素材角色。</p></article><article class="card summary-card"><span class="summary-number">5</span><p>模型各有边界，稳定产出来自持续测试、逐项迭代和对可用片段的剪辑组合。</p></article></div><div class="component"><h3 class="component-heading">Contents</h3><ol class="key-points"><li><a href="#control">创作者必须掌握主动权</a></li><li><a href="#brtr">BRTR 是脚手架，不是每轮都要背诵的仪式</a></li><li><a href="#prompt-core">先说画面里能看见什么</a></li><li><a href="#six-controls">六个变量决定画面是否听话</a></li><li><a href="#direct-model">警惕语言模型在中间替你“翻译”</a></li><li><a href="#edit-or-regenerate">什么时候改图，什么时候重生成</a></li><li><a href="#video-prompt">从静态画面进入时间轴</a></li><li><a href="#assets-storyboard">每张参考图都要有明确职责</a></li><li><a href="#model-testing">不要把“最新”当成“最适合”</a></li><li><a href="#director-thinking">当技术门槛降低，镜头选择成为差异</a></li><li><a href="#practice">把方法变成下一次作业</a></li></ol></div></section>
+<section class="chapter-block" id="chapter-01"><div class="chapter-banner"><div class="chapter-chip">第一章</div><h2>先建立创作者的控制权</h2><span class="chapter-side-note">AI VISUAL CREATION GUIDE</span></div><section class="lesson-section" id="control"><div class="lesson-heading tone-blue"><span class="lesson-no">01</span><div><div class="lesson-kicker">核心原则</div><h3>创作者必须掌握主动权</h3></div></div><p class="section-summary">真正的能力不是让 AI 替你决定，而是让 AI 准确执行你的视觉意图。</p><figure class="component"><div class="visual-map">
+<div class="visual-map-title">AI 视觉创作控制闭环</div>
+<svg aria-label="定义目标、编写提示、生成画面、审片判断、定向修改、剪辑复用的六步闭环" role="img" viewbox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrowhead" markerheight="8" markerwidth="8" orient="auto" refx="5" refy="3"><path d="M0,0 L6,3 L0,6" fill="#4385d5"></path></marker>
+</defs>
+<g font-family="Arial, sans-serif" text-anchor="middle">
+<g><rect fill="#e8f3ff" height="112" rx="16" stroke="#c9def7" width="145" x="10" y="32"></rect><circle cx="82" cy="59" fill="#2878d4" r="17"></circle><text fill="#fff" font-size="13" font-weight="700" x="82" y="64">1</text><text fill="#17345b" font-size="17" font-weight="700" x="82" y="99">定义目标</text><text fill="#617a98" font-size="11" x="82" y="122">明确想要什么</text></g>
+<g><rect fill="#fff2df" height="112" rx="16" stroke="#f2d9b6" width="145" x="178" y="32"></rect><circle cx="250" cy="59" fill="#ed982b" r="17"></circle><text fill="#fff" font-size="13" font-weight="700" x="250" y="64">2</text><text fill="#69431c" font-size="17" font-weight="700" x="250" y="99">编写提示</text><text fill="#92704c" font-size="11" x="250" y="122">把画面说清楚</text></g>
+<g><rect fill="#e7f7ef" height="112" rx="16" stroke="#c8ead8" width="145" x="346" y="32"></rect><circle cx="418" cy="59" fill="#1aa276" r="17"></circle><text fill="#fff" font-size="13" font-weight="700" x="418" y="64">3</text><text fill="#174d3b" font-size="17" font-weight="700" x="418" y="99">生成画面</text><text fill="#5d8b77" font-size="11" x="418" y="122">让模型执行</text></g>
+<g><rect fill="#ffeaf0" height="112" rx="16" stroke="#f1d0d9" width="145" x="514" y="32"></rect><circle cx="586" cy="59" fill="#e35f7a" r="17"></circle><text fill="#fff" font-size="13" font-weight="700" x="586" y="64">4</text><text fill="#6b263a" font-size="17" font-weight="700" x="586" y="99">审片判断</text><text fill="#a36a7a" font-size="11" x="586" y="122">定位偏差原因</text></g>
+<g><rect fill="#f1ebff" height="112" rx="16" stroke="#ddd2f5" width="145" x="682" y="32"></rect><circle cx="754" cy="59" fill="#8256d8" r="17"></circle><text fill="#fff" font-size="13" font-weight="700" x="754" y="64">5</text><text fill="#432b77" font-size="17" font-weight="700" x="754" y="99">定向修改</text><text fill="#806da9" font-size="11" x="754" y="122">一次解决一个问题</text></g>
+<g><rect fill="#e2f7fa" height="112" rx="16" stroke="#c5e9ed" width="140" x="850" y="32"></rect><circle cx="920" cy="59" fill="#16a9bd" r="17"></circle><text fill="#fff" font-size="13" font-weight="700" x="920" y="64">6</text><text fill="#15505b" font-size="17" font-weight="700" x="920" y="99">剪辑复用</text><text fill="#5b8e96" font-size="11" x="920" y="122">沉淀有效素材</text></g>
+</g>
+<g fill="none" marker-end="url(#arrowhead)" stroke="#4385d5" stroke-width="3">
+<path d="M157 88 H170"></path><path d="M325 88 H338"></path><path d="M493 88 H506"></path><path d="M661 88 H674"></path><path d="M829 88 H842"></path>
+<path d="M920 158 C920 220 82 220 82 158" stroke-dasharray="7 7"></path>
+</g>
+<text fill="#66809e" font-size="13" text-anchor="middle" x="500" y="244">每一轮都回到目标：生成 → 审片 → 修正 → 再验证</text>
+</svg>
+</div><figcaption>控制力来自一个持续闭环：先定义目标，再生成、审片、修正并复用。</figcaption></figure><div class="component"><div class="cards cols-3"><article class="card tone-blue"><h3>你来定义</h3><p>目标、风格、叙事重点、构图关系与验收标准。</p><span class="tag">创作者职责</span></article><article class="card tone-green"><h3>模型来执行</h3><p>根据明确输入生成图像、视频或修改版本。</p><span class="tag">工具职责</span></article><article class="card tone-yellow"><h3>结果要复审</h3><p>判断偏差来自表达、模型边界，还是参考素材的结构锁定。</p><span class="tag">反馈职责</span></article></div></div><aside class="component callout warning"><h3>常见失控点</h3><p>让语言模型自动补全需求、接受它主动推荐的新方向，或反复整段重写提示词，都会让作品逐渐偏离原始目标。</p></aside></section><section class="lesson-section" id="brtr"><div class="lesson-heading tone-orange"><span class="lesson-no">02</span><div><div class="lesson-kicker">沟通框架</div><h3>BRTR 是脚手架，不是每轮都要背诵的仪式</h3></div></div><p class="section-summary">框架用于建立清晰上下文；上下文建立后，反馈应该更短、更直接、更具体。</p><div class="component"><h3 class="component-heading">一轮有效沟通</h3><div class="flow"><article class="flow-step"><h3>建立上下文</h3><p>解释任务背景、目标、角色和输出要求。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>一次一件事</h3><p>每轮只处理一个主要问题，减少指令竞争。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>指出偏差</h3><p>明确哪句话、哪个元素或哪种感觉不符合预期。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>给出方向</h3><p>说明要保留什么、改成什么、哪些内容不要动。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>验收结果</h3><p>对照原目标判断，而不是被模型的新建议带走。</p></article></div></div><div class="component"><h3 class="component-heading">低效与高效反馈对照</h3><div class="table-wrap"><table><thead><tr><th scope="col">场景</th><th scope="col">低效做法</th><th scope="col">定向做法</th></tr></thead><tbody><tr><td>只有一个词不自然</td><td>重新发送整套框架与全文</td><td>指出具体词语，说明语气问题并要求替换</td></tr><tr><td>画面主体位置不对</td><td>只说“不好看，再来一张”</td><td>指定主体在画面左/右、占比、朝向和参照物</td></tr><tr><td>模型提出额外方向</td><td>顺着建议继续扩写</td><td>回到原目标，仅采纳与目标一致的部分</td></tr></tbody></table></div>
+<div class="component prompt-example">
+<div class="prompt-label">✦ 定向反馈句式 · 根据本文方法整理</div>
+<div class="prompt-panel"><pre>请保留当前主体、人物身份和整体风格不变，只调整以下内容：
+1. 主体位置：移动到画面右侧，约占画面宽度的三分之一；
+2. 朝向：保持人物侧身，视线看向画面左侧的另一角色；
+3. 空间关系：人物 A 位于人物 B 前方，不要改变两人的相对距离；
+4. 其他部分：不要新增人物、道具或改变原有场景。</pre></div>
+</div>
+</div><aside class="component callout info"><h3>关于 BRTR 缩写</h3><p>这是课程中的沟通结构。若模型不知道该缩写，必须说明每个部分承担的功能；只抛出四个字母不会自动带来高质量结果。</p></aside></section></section><section class="chapter-block" id="chapter-02"><div class="chapter-banner"><div class="chapter-chip">第二章</div><h2>把画面准确地说出来</h2><span class="chapter-side-note">AI VISUAL CREATION GUIDE</span></div><section class="lesson-section" id="prompt-core"><div class="lesson-heading tone-green"><span class="lesson-no">03</span><div><div class="lesson-kicker">图片提示词</div><h3>先说画面里能看见什么</h3></div></div><p class="section-summary">提示词的基础骨架是风格、主体与环境；技术词只在确实需要时补充。</p><div class="component"><h3 class="component-heading">从基础到精确</h3><div class="flow"><article class="flow-step"><h3>风格</h3><p>确定摄影、插画、写实、动画或其他视觉语言。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>主体</h3><p>说明人物或物体是谁、在做什么、最重要的可见特征。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>环境</h3><p>交代地点、时间、光线及与叙事有关的背景元素。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>关系</h3><p>补充景别、位置、朝向、前后层次和画幅比例。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>技术约束</h3><p>只有在影响结果时才加入镜头、渲染或材质词。</p></article></div></div><div class="component"><div class="cards cols-3"><article class="card tone-green"><h3>写可见事实</h3><p>把“孤独”转为独自站立、空旷空间、远离人群等可视信息。</p></article><article class="card tone-yellow"><h3>少写抽象剧情</h3><p>不要期待模型从大段内心活动自动推导出准确构图。</p></article><article class="card tone-red"><h3>谨慎堆技术词</h3><p>OC、C4D 等词可能把画面推向并不需要的渲染风格。</p></article></div></div></section><section class="lesson-section" id="six-controls"><div class="lesson-heading tone-purple"><span class="lesson-no">04</span><div><div class="lesson-kicker">控图方法</div><h3>六个变量决定画面是否听话</h3></div></div><p class="section-summary">先锁定一个主体，再用它作为坐标系描述其他元素。</p><div class="component"><div class="cards cols-3"><article class="card tone-blue"><h3>01 景别</h3><p>远景、全景、中景、近景决定主体在画面中的比例与信息密度。</p></article><article class="card tone-green"><h3>02 位置</h3><p>说明主体位于左、右、中央、前景或背景，以及大致占比。</p></article><article class="card tone-yellow"><h3>03 朝向</h3><p>交代正面、侧面、背面及人物面向的具体对象。</p></article><article class="card tone-purple"><h3>04 视线</h3><p>人物在看镜头、另一角色或画外，视线会改变叙事关系。</p></article><article class="card tone-red"><h3>05 空间参照</h3><p>用“人物 A 的右侧”“桌子后方”等关系定位其他元素。</p></article><article class="card tone-neutral"><h3>06 画幅</h3><p>横竖比例不只改变裁切，也会改变主体间距与环境占比。</p></article></div></div><div class="component"><h3 class="component-heading">避免自相矛盾</h3><ul class="key-points"><li>如果人物背对镜头，不要同时详细描述正脸表情，否则模型可能强行把脸转回来。</li><li>先确定主角，再描述其他人物相对主角的位置，比同时描述所有对象更稳定。</li><li>需要亲近关系时，除了写“靠近”，还要选择能容纳这种关系的画幅和景别。</li></ul></div></section><section class="lesson-section" id="direct-model"><div class="lesson-heading tone-pink"><span class="lesson-no">05</span><div><div class="lesson-kicker">模型链路</div><h3>警惕语言模型在中间替你“翻译”</h3></div></div><p class="section-summary">聊天模型可能利用上下文自动改写你的图像请求，但改写过程会降低可控性。</p><div class="component"><h3 class="component-heading">两种工作方式</h3><div class="table-wrap"><table><thead><tr><th scope="col">方式</th><th scope="col">优点</th><th scope="col">风险</th><th scope="col">适用场景</th></tr></thead><tbody><tr><td>聊天模型转译后出图</td><td>上手快，可利用对话上下文</td><td>中间改写不可见，创作者难判断偏差来源</td><td>快速探索、低风险草图</td></tr><tr><td>直接编写图片提示词</td><td>输入与结果关系清楚，便于逐项测试</td><td>前期需要学习视觉描述</td><td>训练控图能力、稳定生产</td></tr></tbody></table></div></div><aside class="component callout success"><h3>学习阶段的建议</h3><p>把明确的图片提示词直接交给图片模型，并记录每次只改了哪个变量。这样才能知道景别、构图或措辞究竟造成了什么变化。</p></aside></section></section><section class="chapter-block" id="chapter-03"><div class="chapter-banner"><div class="chapter-chip">第三章</div><h2>从静态画面走向镜头控制</h2><span class="chapter-side-note">AI VISUAL CREATION GUIDE</span></div><section class="lesson-section" id="edit-or-regenerate"><div class="lesson-heading tone-cyan"><span class="lesson-no">06</span><div><div class="lesson-kicker">迭代决策</div><h3>什么时候改图，什么时候重生成</h3></div></div><p class="section-summary">决策关键不是修改幅度的字数，而是问题是否触及画面的底层结构。</p><div class="component"><h3 class="component-heading">快速判断</h3><div class="flow"><article class="flow-step"><h3>定位问题</h3><p>是局部细节，还是构图、机位、空间关系？</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>局部问题</h3><p>颜色、配饰、小范围表情或单一物件可优先编辑。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>结构问题</h3><p>景别、人物站位、镜头方向错误时回到提示词。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>重新生成</h3><p>用纠正后的完整关系建立新的画面结构。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>对照验收</h3><p>保留有效变量，只继续修改仍不合格的部分。</p></article></div></div><div class="component"><div class="cards cols-2"><article class="card tone-green"><h3>适合编辑</h3><p>改衣服颜色、移除小物体、修正轻微表情、补充局部细节。</p><span class="tag">保留原结构</span></article><article class="card tone-red"><h3>适合重生成</h3><p>人物方向错误、主体比例失衡、机位不对、前后关系错误、构图整体偏离。</p><span class="tag">重建结构</span></article></div></div><aside class="component callout warning"><h3>参考图会锁住错误</h3><p>在同一张参考图上连续修补，模型往往会保留原有结构。若核心构图已经错了，继续编辑通常只会让错误更顽固。</p></aside></section><section class="lesson-section" id="video-prompt"><div class="lesson-heading tone-blue"><span class="lesson-no">07</span><div><div class="lesson-kicker">视频控制</div><h3>从静态画面进入时间轴</h3></div></div><p class="section-summary">视频提示词不仅描述画面，还要描述镜头和动作如何随时间变化。</p><div class="component"><h3 class="component-heading">视频提示词的时间结构</h3><div class="flow"><article class="flow-step"><h3>起始画面</h3><p>确认景别、构图、角色位置和初始状态。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>镜头运动</h3><p>说明推、拉、摇、移、跟随或保持固定。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>动作顺序</h3><p>按先后写角色动作、互动或台词，不要全部挤在一句。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>变化节点</h3><p>指出情绪、姿态、环境或新角色在何时发生变化。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>结束状态</h3><p>定义镜头最终停在哪里、角色最终处于什么状态。</p></article></div></div><aside class="component callout info"><h3>情绪变化属于过程</h3><p>如果重点是角色从平静到愤怒，起始图不必同时承载两种情绪。让视频动作和表演完成变化，通常比把所有信息塞进首帧更自然。</p></aside></section><section class="lesson-section" id="assets-storyboard"><div class="lesson-heading tone-orange"><span class="lesson-no">08</span><div><div class="lesson-kicker">生产资产</div><h3>每张参考图都要有明确职责</h3></div></div><p class="section-summary">角色、道具、场景和比例参考是生产资产，不是越多越好。</p><div class="component"><div class="cards cols-4"><article class="card tone-blue"><h3>角色转面</h3><p>稳定角色面部、服装与不同角度的识别特征。</p></article><article class="card tone-green"><h3>道具图</h3><p>固定关键物件的形状、材质、颜色和使用方式。</p></article><article class="card tone-yellow"><h3>场景图</h3><p>统一空间布局、光线、环境风格和地理关系。</p></article><article class="card tone-purple"><h3>比例参考</h3><p>明确人物与物体、人物彼此之间的真实尺度。</p></article></div></div><div class="component"><h3 class="component-heading">提交素材前</h3><div class="checklist"><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>为每张图写清楚用途：角色一致性、场景布局、构图参考或动作参考。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>删除与目标无关、可能引起模型误读的图片。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>检查不同参考图之间是否存在服装、比例、光线或空间冲突。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>先用分镜确定镜头功能，再决定哪些镜头需要单独生成资产。</span></div></div></div></section></section><section class="chapter-block" id="chapter-04"><div class="chapter-banner"><div class="chapter-chip">第四章</div><h2>测试、判断与实战练习</h2><span class="chapter-side-note">AI VISUAL CREATION GUIDE</span></div><section class="lesson-section" id="model-testing"><div class="lesson-heading tone-green"><span class="lesson-no">09</span><div><div class="lesson-kicker">模型选择</div><h3>不要把“最新”当成“最适合”</h3></div></div><p class="section-summary">不同语言、图像和视频模型各有强项；同一个任务应通过小样测试选择。</p><div class="component"><h3 class="component-heading">低成本模型测试</h3><div class="flow"><article class="flow-step"><h3>固定任务</h3><p>用同一目标、同一输入与同一验收标准。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>小样对比</h3><p>先生成短片段或低成本版本，不直接投入全片。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>记录边界</h3><p>观察角色一致性、动作、构图、文字理解和稳定性。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>分配职责</h3><p>让不同模型承担它们更擅长的环节。</p></article><div aria-hidden="true" class="flow-arrow">›</div><article class="flow-step"><h3>剪辑组装</h3><p>从不完美结果中保留可用镜头或片段。</p></article></div></div><div class="component"><h3 class="component-heading">面对“废片”的正确思路</h3><ul class="key-points"><li>长视频很难一次生成完全无缺陷，先判断片段是否局部可用。</li><li>一个镜头前半段可用、后半段失控时，可以只保留有效区间。</li><li>质量来自多轮生成、筛选与剪辑，而不是等待一次完美抽奖。</li></ul></div></section><section class="lesson-section" id="director-thinking"><div class="lesson-heading tone-purple"><span class="lesson-no">10</span><div><div class="lesson-kicker">能力升级</div><h3>当技术门槛降低，镜头选择成为差异</h3></div></div><p class="section-summary">AI 缩小了制作技术差距，但不会自动赋予创作者视觉判断和叙事能力。</p><div class="component"><div class="cards cols-3"><article class="card tone-blue"><h3>看懂镜头</h3><p>看片时观察景别、机位、运动和剪辑如何传递信息。</p></article><article class="card tone-green"><h3>先模仿再变化</h3><p>从参考镜头学习结构，再替换人物、环境和叙事目的。</p></article><article class="card tone-purple"><h3>学会暗示</h3><p>不必把事件全部正面展示，可用反应、声音、空镜或结果表达。</p></article></div></div><aside class="component callout success"><h3>最终竞争力</h3><p>能否选择最有效的镜头、建立清楚的视觉关系，并在模型失败时知道下一步该改什么。</p></aside></section><section class="lesson-section" id="practice"><div class="lesson-heading tone-pink"><span class="lesson-no">11</span><div><div class="lesson-kicker">行动清单</div><h3>把方法变成下一次作业</h3></div></div><p class="section-summary">用一个短场景完成从提示词、控图到视频镜头的闭环训练。</p><div class="component"><h3 class="component-heading">建议练习</h3><div class="checklist"><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>用一句话写清场景的叙事目标和观众应感受到的重点。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>写出风格、主体、环境，再补充六个控图变量中真正需要的部分。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>直接测试图片模型，每轮只修改一个变量并保存对照结果。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>判断失败属于局部细节还是底层结构，选择编辑或重生成。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>为可用图片添加运镜、动作顺序、变化节点和结束状态。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>给每张参考图标注用途，再生成一段短视频小样。</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>从结果中剪出可用片段，并记录该模型的优势与限制。</span></div></div></div><div class="component"><h3 class="component-heading">发布前质量检查</h3><div class="table-wrap"><table><thead><tr><th scope="col">检查维度</th><th scope="col">必须回答的问题</th></tr></thead><tbody><tr><td>目标</td><td>这一镜头在故事中承担什么功能？</td></tr><tr><td>构图</td><td>主体比例、位置、朝向和空间关系是否明确？</td></tr><tr><td>一致性</td><td>角色、道具、场景和比例参考是否互相冲突？</td></tr><tr><td>时间</td><td>动作顺序和结束状态是否清楚？</td></tr><tr><td>迭代</td><td>这次修改是否只解决了已定位的问题？</td></tr><tr><td>剪辑</td><td>不完美生成中是否仍有可复用的有效片段？</td></tr></tbody></table></div></div></section><section class="lesson-section" id="source-review"><div class="lesson-heading tone-cyan"><span class="lesson-no">12</span><div><div class="lesson-kicker">Source review</div><h3>Items requiring verification</h3></div></div><p class="section-summary">These points were uncertain or require independent checking.</p><div class="component"><div class="checklist"><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>转写稿中“即梦”多次可能被识别为“吉梦”或“寂寞”，“提示词”也有“铁字词、题日词、体育词”等误识别。 Source: 涉及图片生成与提示词讨论的段落. Check: 如需保留逐字引用，请对照原视频音轨或画面字幕.</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>“控图”在部分位置可能被识别为“空图”；Codex 及其他产品或模型名称也存在同音误识别。 Source: 工具名称、模型名称和工作流示例. Check: 对照课程画面中的产品界面或官方拼写.</span></div><div class="check-item"><span aria-hidden="true" class="check-box"></span><span>转写中出现的具体模型版本、价格与能力评价属于讲者当时的经验判断，可能随产品更新而变化。 Source: 模型对比、付费与版本讨论. Check: 实际选型前查阅对应产品的当前官方说明并重新测试.</span></div></div></div></section></section>
+<footer class="document-footer">内容依据原始《从提示词到镜头控制》文档整理。保留原文核心观点、流程、对比和检查项；视觉结构按知识库式教程重新组织。新增的定向反馈句式为依据原文方法整理的示例，不是原文逐字引用。</footer>
+</main>
+</div>
+</div>
+<a aria-label="返回顶部" class="backtop" href="#article-top">↑</a>
+<script>
+(function(){
+ const links=[...document.querySelectorAll('.tree-file')];
+ const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+   if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+ }),{rootMargin:'-18% 0px -68% 0px',threshold:0});
+ targets.forEach(t=>io.observe(t));
+})();
+</script>
+</body>
+</html>
